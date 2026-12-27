@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIOMETRY MOB</title>
+<link rel="icon" type="image/png" href="logo.png">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f7f5;color:#26352e}
+button{width:100%;padding:14px;background:#168653;color:white;border:0;border-radius:7px;font-size:15px;font-weight:bold;cursor:pointer;transition:.3s}
+button:hover{background:#106b41}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 20px;border:1px solid #d5ded8;border-radius:7px;font-size:15px;font-family:Arial}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#168653}
+label{display:block;margin-bottom:8px;font-weight:bold}
+.splash-screen{min-height:100vh;background:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.splash-screen img{width:180px;margin-bottom:25px}
+.splash-screen h1{color:#168653;font-size:32px;margin-bottom:18px}
+.splash-screen h2{font-size:27px;margin-bottom:18px}
+.splash-screen p{color:#68766e;font-size:18px;line-height:2;max-width:650px}
+.choice-page,.citizen-page,.login-page,.register-page,.admin-login-page,.citizen-auth-page{display:none;min-height:100vh;padding:30px 15px;justify-content:center;align-items:center}
+.choice-container,.citizen-container,.login-container,.register-container,.admin-login-container,.citizen-auth-container{width:100%;background:white;border-radius:15px;box-shadow:0 5px 25px #00000014}
+.choice-container{max-width:850px;padding:40px;text-align:center}
+.choice-container img{width:110px;margin-bottom:15px}
+.choice-container h1,.citizen-container h1,.login-container h1,.register-container h1,.admin-login-container h1,.citizen-auth-container h1{color:#168653}
+.choice-container>p{color:#68766e;margin:15px 0 30px}
+.choice-grid,.citizen-services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.choice-card,.citizen-service{border:1px solid #dce7df;border-radius:12px;padding:25px}
+.choice-card h2,.citizen-service h3{color:#168653;margin-bottom:12px}
+.choice-card p,.citizen-service p{color:#68766e;line-height:1.6;margin-bottom:20px}
+.professional-button{background:white;color:#168653;border:1px solid #168653;margin-top:10px}
+.professional-button:hover{background:#eaf5ee}
+.citizen-container{max-width:850px;padding:35px}
+.citizen-container h1{margin-bottom:12px}
+.citizen-intro{color:#68766e;line-height:1.7;margin-bottom:25px}
+.citizen-service{margin:0;background:white}
+.citizen-service p{margin:0}
+.citizen-service button{margin-top:18px}
+.citizen-details{display:none;background:#f7faf8;border:1px solid #dce7df;border-radius:12px;padding:22px;margin-top:20px}
+.citizen-details.active{display:block}
+.citizen-details h2{color:#168653;margin-bottom:18px}
+.citizen-details h3{color:#315642;margin:20px 0 10px}
+.citizen-details p{line-height:1.7;margin-bottom:12px;color:#526158}
+.citizen-info,.notice{background:#fff8e7;border:1px solid #f0dfad;color:#755b18;padding:13px;border-radius:8px;margin:15px 0;line-height:1.6}
+.login-container,.admin-login-container,.citizen-auth-container{max-width:450px;padding:35px;text-align:center}
+.citizen-auth-container{max-width:520px}
+.login-container img,.admin-login-container img,.citizen-auth-container img{width:100px;margin-bottom:10px}
+.login-container h1,.admin-login-container h1,.citizen-auth-container h1{font-size:26px;margin-bottom:20px}
+.login-container h2,.admin-login-container h2,.citizen-auth-container h2{margin-bottom:12px}
+.login-container p,.admin-login-container p,.citizen-auth-container p{color:#68766e;margin-bottom:25px;line-height:1.6}
+.citizen-auth-container form{text-align:left}
+.auth-switch{margin-top:18px;color:#68766e;font-size:14px}
+.auth-switch button{width:auto;padding:5px;margin:0;color:#168653;background:transparent;text-decoration:underline}
+.auth-switch button:hover{color:#106b41}
+.login-container small{display:block;margin-top:18px;color:#68766e}
+.register-container{max-width:650px;padding:35px}
+.register-container h1,.register-container h2{text-align:center}
+.register-container h1{font-size:28px;margin-bottom:15px}
+.register-container h2{font-size:23px;margin-bottom:12px}
+.register-container>p{text-align:center;color:#68766e;line-height:1.6;margin-bottom:25px}
+.register-container h3{color:#168653;font-size:19px;margin-top:25px;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid #dce7df}
+.register-container button{margin-top:10px}
+.back-button{background:#68766e;margin-top:12px}
+.back-button:hover{background:#4e5c54}
+.dashboard-page{display:none;min-height:100vh;background:#f4f7f5}
+.dashboard-layout{display:flex;min-height:100vh}
+.sidebar{width:250px;flex-shrink:0;background:#123d2b;color:white;padding:22px 15px;display:flex;flex-direction:column}
+.sidebar-brand{text-align:center;padding:8px 5px 22px;border-bottom:1px solid #ffffff33;margin-bottom:18px}
+.sidebar-brand img{width:75px;height:60px;object-fit:contain;background:white;border-radius:8px;padding:4px}
+.sidebar-brand h2{font-size:18px;margin-top:8px;color:white}
+.sidebar-brand p{font-size:12px;color:#c8dfd1;margin-top:4px}
+.nav-button{width:100%;text-align:left;background:transparent;color:#e8f4ed;border:0;padding:13px 10px;margin:3px 0;border-radius:8px;font-size:14px}
+.nav-button:hover,.nav-button.active{background:#168653}
+.sidebar-spacer{flex:1}
+.logout-button{background:white;color:#174b34;margin-top:15px}
+.dashboard-main{flex:1;min-width:0;padding:26px}
+.dashboard-topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
+.dashboard-topbar h1{color:#1d4934;font-size:26px;margin-bottom:6px}
+.dashboard-topbar p{color:#68766e}
+.user-chip{background:white;border:1px solid #e0e8e3;border-radius:30px;padding:10px 14px;color:#315642;font-size:13px}
+.dashboard-section{display:none}
+.dashboard-section.active{display:block}
+.welcome-panel{background:linear-gradient(120deg,#168653,#0f6840);color:white;padding:24px;border-radius:13px;margin-bottom:20px}
+.welcome-panel h2{margin-bottom:8px;color:white}
+.welcome-panel p{color:#e1f3e8;line-height:1.6}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stat-card,.work-card,.service-card,.dashboard-form,.document-list,.request-card,.appointment-card{background:white;border:1px solid #e1e9e4;border-radius:12px;padding:20px}
+.stat-card span{display:block;color:#68766e;font-size:13px;margin-bottom:9px}
+.stat-card strong{font-size:26px;color:#168653}
+.work-card h3,.document-list h2,.dashboard-form h2{color:#1d4934;margin-bottom:12px}
+.work-card p,.service-card p,.document-list p{color:#68766e;line-height:1.6;margin-bottom:14px}
+.work-card button{max-width:260px}
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.service-card h3{color:#168653;margin-bottom:8px}
+.ticket-result{display:none;margin-top:18px;background:#eef8f1;border:2px dashed #168653;border-radius:12px;padding:20px;text-align:center}
+.ticket-result strong{display:block;font-size:34px;color:#168653;margin:9px 0}
+.profile-header-card,.profile-info-card{background:white;border:1px solid #e1e9e4;border-radius:12px;padding:22px;margin-bottom:18px}
+.profile-header-card{display:flex;align-items:center;gap:18px}
+.profile-avatar{width:65px;height:65px;border-radius:50%;background:#e2f3e8;color:#168653;display:grid;place-items:center;font-size:24px;font-weight:bold;flex-shrink:0}
+.profile-header-card h2{color:#1d4934;margin-bottom:7px}
+.profile-header-card p{color:#68766e;margin-bottom:5px}
+.profile-info-card h2{color:#1d4934;margin-bottom:18px}
+.profile-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.profile-info-item{padding:13px;background:#f7faf8;border-radius:8px;min-width:0}
+.profile-info-item span{display:block;color:#68766e;font-size:13px;margin-bottom:7px}
+.profile-info-item strong{display:block;color:#26352e;overflow-wrap:anywhere}
+.news-list{display:grid;gap:16px}
+.news-card{background:white;border:1px solid #e1e9e4;border-left:5px solid #168653;border-radius:12px;padding:22px}
+.news-card h3{color:#168653;margin-bottom:10px}
+.news-card p{color:#526158;line-height:1.7;margin-bottom:10px}
+.news-date{display:inline-block;color:#68766e;font-size:12px;margin-top:5px}
+.admin-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+.admin-heading h2{color:#1d4934}
+.request-list{display:grid;gap:15px}
+.request-card h3,.appointment-card h3{color:#168653;margin-bottom:12px}
+.request-card p,.appointment-card p{margin:7px 0;color:#526158;line-height:1.5;overflow-wrap:anywhere}
+.request-card details{margin-top:12px;border-top:1px solid #e1e9e4;padding-top:12px}
+.request-card summary{cursor:pointer;font-weight:bold;color:#168653}
+.request-actions,.employee-actions{display:flex;gap:10px;margin-top:15px}
+.request-actions button,.employee-actions button{flex:1}
+.approve-button{background:#168653}
+.reject-button,.disable-button{background:#b83d3d}
+.reject-button:hover,.disable-button:hover{background:#922d2d}
+.status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:5px 0}
+.status.pending{background:#fff3d5;color:#876000}
+.status.approved{background:#e0f5e7;color:#16723f}
+.status.rejected{background:#fde7e7;color:#a32c2c}
+.status.proposed{background:#e5effb;color:#315f83}
+.status.accepted{background:#e0f5e7;color:#16723f}
+.empty-message{background:white;padding:25px;border-radius:10px;color:#68766e;text-align:center}
+.admin-filter{max-width:300px}
+#employeeSearch{margin-top:12px}
+.employee-card{background:white;border:1px solid #e1e9e4;border-radius:12px;padding:20px}
+.employee-card h3{color:#168653;margin-bottom:10px}
+.employee-card p{color:#526158;line-height:1.7;overflow-wrap:anywhere}
+.details-button{background:#315f83}
+.details-button:hover{background:#244967}
+.edit-button{background:#d18a20}
+.edit-button:hover{background:#a96d14}
+.activate-button{background:#168653}
+#employeeEditPanel{max-width:750px}
+#employeeEditPanel h3{margin-bottom:20px}
+#employeeEditForm button{margin-top:8px}
+.appointment-card{margin-bottom:15px}
+.appointment-card .appointment-meta{background:#f7faf8;border-radius:8px;padding:12px;margin:12px 0}
+.appointment-card form{margin-top:15px;padding-top:15px;border-top:1px solid #e1e9e4}
+.appointment-card form button{margin-top:5px}
+.appointment-card .small-button{width:auto;padding:9px 14px;margin:5px 5px 5px 0}
+.appointment-actions{display:flex;gap:10px;margin-top:12px}
+.appointment-actions button{flex:1}
+
+.document-card {
+    background: white;
+    border: 1px solid #dce8e0;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.document-card h3 {
+    color: #168653;
+    margin-bottom: 12px;
+}
+
+.document-card p {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.document-card ul {
+    padding-left: 25px;
+    margin: 10px 0;
+}
+
+.document-card button {
+    width: auto;
+    padding: 10px 16px;
+    margin: 8px 5px 0 0;
+    border: none;
+    border-radius: 7px;
+    background: #168653;
+    color: white;
+    cursor: pointer;
+}
+
+#documentForm {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+#documentForm input,
+#documentForm textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+#documentForm textarea {
+    min-height: 90px;
+}
+
+/* ORIENTATION ADMINISTRATIVE */
+#citizenOrientation input[type="search"],
+#professionalOrientation input[type="search"] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5e2da;
+    border-radius: 9px;
+    margin: 15px 0;
+    background: #fff;
+}
+
+.orientation-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.orientation-categories button {
+    width: auto;
+    padding: 10px 15px;
+    background: #e6f3eb;
+    color: #168653;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.orientation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.orientation-card,
+.orientation-details {
+    background: white;
+    border: 1px solid #dce8e0;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.orientation-card h3,
+.orientation-details h3 {
+    color: #168653;
+    margin-bottom: 12px;
+}
+
+.orientation-card button,
+.orientation-details button {
+    width: auto;
+    padding: 10px 15px;
+    background: #168653;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-right: 6px;
+}
+
+.orientation-details h4 {
+    color: #168653;
+    margin: 18px 0 8px;
+}
+
+.orientation-details li {
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+.orientation-details textarea,
+#orientationForm input,
+#orientationForm textarea,
+#orientationForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5e2da;
+    border-radius: 8px;
+    margin: 8px 0 15px;
+}
+
+.orientation-details textarea,
+#orientationForm textarea {
+    min-height: 85px;
+}
+
+.orientation-checklist label {
+    display: block;
+    padding: 8px 0;
+    font-weight: normal;
+}
+
+.orientation-checklist input {
+    width: auto !important;
+    margin-right: 8px;
+}
+
+#orientationForm {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+    border: 1px solid #dce8e0;
+}
+
+@media(max-width:800px){
+.dashboard-layout{flex-direction:column}
+.sidebar{width:100%;padding:13px}
+.sidebar-brand{display:flex;align-items:center;gap:12px;text-align:left;padding:4px 4px 13px}
+.sidebar-brand img{width:52px;height:45px}
+.sidebar-brand h2{margin:0}
+.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.sidebar-spacer{display:none}
+.dashboard-main{padding:17px}
+}
+@media(max-width:600px){
+.choice-grid,.stat-grid,.service-grid,.profile-info-grid,.citizen-services-grid{grid-template-columns:1fr}
+.choice-container,.register-container,.login-container,.admin-login-container,.citizen-container,.citizen-auth-container{padding:22px}
+.splash-screen h1{font-size:27px}
+.splash-screen h2{font-size:23px}
+.splash-screen p{font-size:16px}
+.dashboard-topbar{align-items:flex-start;flex-direction:column}
+.dashboard-topbar h1{font-size:22px}
+.request-actions,.employee-actions,.appointment-actions{flex-direction:column}
+.profile-header-card{align-items:flex-start}
+}
+@media print{
+body *{visibility:hidden}
+.ticket-result,.ticket-result *{visibility:visible}
+.ticket-result{display:block!important;position:absolute;left:0;top:0;width:100%;border:0}
+.ticket-result button{display:none}
+}
+</style>
+</head>
+
+<body>
+<section class="splash-screen" id="splash">
+<img src="logo.png" alt="Logo BIOMETRY MOB">
+<h1>BIOMETRY MOB</h1>
+<h2 dir="rtl">نظام تسيير الخدمات البيومترية</h2>
+<p dir="rtl">منصة رقمية لتسهيل تسيير الملفات ومتابعة الطلبات وتحسين جودة الخدمات البلدية.</p>
+</section>
+
+<section class="choice-page" id="choice">
+<div class="choice-container">
+<img src="logo.png" alt="Logo BIOMETRY MOB">
+<h1>BIOMETRY MOB</h1>
+<h2>Bienvenue sur notre plateforme</h2>
+<p>Veuillez choisir votre espace pour continuer.</p>
+<div class="choice-grid">
+<div class="choice-card">
+<h2>👤 Espace citoyen</h2>
+<p>Consultez les actualités et les informations destinées aux citoyens.</p>
+<button type="button" id="citizenButton">Accéder à l'espace citoyen</button>
+</div>
+<div class="choice-card">
+<h2>💼 Espace professionnel</h2>
+<p>Accès réservé aux employés et au personnel autorisé.</p>
+<button type="button" class="professional-button" id="employeeButton">Accéder à l'espace professionnel</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="citizen-page" id="citizen">
+<div class="citizen-container">
+<h1>Informations générales</h1>
+<p class="citizen-intro">Retrouvez ici les informations relatives aux services biométriques proposés aux citoyens.</p>
+<div class="citizen-services-grid" id="citizenServicesGrid">
+<div class="citizen-service">
+<h3>🛂 Passeport biométrique</h3>
+<p>Consultez les informations relatives aux démarches de demande de passeport biométrique.</p>
+<button type="button" data-citizen-service="passport">Consulter les informations</button>
+</div>
+<div class="citizen-service">
+<h3>🪪 Carte nationale d'identité</h3>
+<p>Consultez les informations relatives aux démarches de demande de carte nationale d'identité biométrique.</p>
+<button type="button" data-citizen-service="identity">Consulter les informations</button>
+</div>
+</div>
+<div class="citizen-details" id="passportDetails">
+<h2>🛂 Passeport biométrique</h2>
+<p>Le passeport biométrique est un document officiel permettant notamment à son titulaire de voyager à l'étranger.</p>
+<h3>Informations générales</h3>
+<p>Le citoyen souhaitant demander un passeport biométrique doit se rapprocher du service administratif compétent afin de connaître les démarches applicables à sa situation.</p>
+<h3>Avant de vous présenter au service</h3>
+<p>Vérifiez les conditions de dépôt du dossier, les pièces justificatives demandées et les modalités de prise en charge.</p>
+<div class="citizen-info">Attention : la liste des documents, les frais et les conditions exactes doivent être confirmés auprès de l'administration compétente.</div>
+<button type="button" class="back-button" data-citizen-back>Retour aux services</button>
+</div>
+<div class="citizen-details" id="identityDetails">
+<h2>🪪 Carte nationale d'identité biométrique</h2>
+<p>La carte nationale d'identité biométrique est un document officiel permettant de justifier l'identité de son titulaire.</p>
+<h3>Informations générales</h3>
+<p>Pour une première demande, un renouvellement ou une autre démarche, le citoyen doit s'adresser au service administratif compétent.</p>
+<h3>Avant de vous présenter au service</h3>
+<p>Renseignez-vous sur les conditions de dépôt du dossier, les pièces justificatives nécessaires et les modalités de traitement de votre demande.</p>
+<div class="citizen-info">Attention : les pièces justificatives et les conditions applicables doivent être vérifiées auprès de l'administration compétente.</div>
+<button type="button" class="back-button" data-citizen-back>Retour aux services</button>
+</div>
+<button type="button" class="back-button" id="citizenBack">Retour au choix des espaces</button>
+</div>
+</section>
+
+<section class="citizen-auth-page" id="citizenLogin">
+<div class="citizen-auth-container">
+<img src="logo.png" alt="Logo BIOMETRY MOB">
+<h1>BIOMETRY MOB</h1><h2>Connexion citoyen</h2>
+<p>Connectez-vous à votre compte personnel pour consulter votre espace citoyen.</p>
+<form id="citizenLoginForm">
+<label for="citizenLoginEmail">Adresse e-mail</label>
+<input type="email" id="citizenLoginEmail" placeholder="Votre adresse e-mail" required>
+<label for="citizenLoginPassword">Mot de passe</label>
+<input type="password" id="citizenLoginPassword" placeholder="Votre mot de passe" required>
+<button type="submit">Se connecter</button>
+</form>
+<p class="auth-switch">Vous n'avez pas encore de compte ? <button type="button" id="goCitizenRegister">Créer un compte</button></p>
+<button type="button" class="back-button" id="citizenLoginBack">Retour au choix des espaces</button>
+</div>
+</section>
+
+<section class="citizen-auth-page" id="citizenRegister">
+<div class="citizen-auth-container">
+<img src="logo.png" alt="Logo BIOMETRY MOB">
+<h1>BIOMETRY MOB</h1><h2>Créer un compte citoyen</h2>
+<p>Remplissez les informations suivantes pour créer votre compte personnel.</p>
+<form id="citizenRegisterForm">
+<label for="citizenNom">Nom</label><input type="text" id="citizenNom" placeholder="Votre nom" required>
+<label for="citizenPrenom">Prénom</label><input type="text" id="citizenPrenom" placeholder="Votre prénom" required>
+<label for="citizenDateNaissance">Date de naissance</label><input type="date" id="citizenDateNaissance" required>
+<label for="citizenTelephone">Numéro de téléphone</label><input type="tel" id="citizenTelephone" placeholder="Votre numéro de téléphone" required>
+<label for="citizenEmail">Adresse e-mail</label><input type="email" id="citizenEmail" placeholder="Votre adresse e-mail" required>
+<label for="citizenPassword">Mot de passe</label><input type="password" id="citizenPassword" placeholder="Créer un mot de passe" required minlength="6">
+<label for="citizenConfirmPassword">Confirmer le mot de passe</label><input type="password" id="citizenConfirmPassword" placeholder="Confirmer le mot de passe" required minlength="6">
+<div class="notice">Vos informations seront utilisées pour votre compte citoyen dans cette démonstration.</div>
+<button type="submit">Créer mon compte</button>
+</form>
+<p class="auth-switch">Vous avez déjà un compte ? <button type="button" id="goCitizenLogin">Se connecter</button></p>
+<button type="button" class="back-button" id="citizenRegisterBack">Retour au choix des espaces</button>
+</div>
+</section>
+
+<section class="login-page" id="login">
+<div class="login-container">
+<img src="logo.png" alt="Logo BIOMETRY MOB">
+<h1>BIOMETRY MOB</h1><h2>Connexion professionnelle</h2>
+<p>Connectez-vous pour accéder à votre espace professionnel.</p>
+<form id="loginForm">
+<label for="email">Email professionnel</label><input type="email" id="email" placeholder="Entrez votre email" required>
+<label for="password">Mot de passe</label><input type="password" id="password" placeholder="Entrez votre mot de passe" required>
+<button type="submit">Se connecter</button>
+</form>
+<button type="button" class="professional-button" id="showRegister">👤 Demander un accès professionnel</button>
+<button type="button" class="professional-button" id="showAdminLogin">🔐 Accès administrateur</button>
+<button type="button" class="back-button" id="loginBack">Retour au choix des espaces</button>
+<small>Accès réservé au personnel autorisé.</small>
+</div>
+</section>
+
+<section class="register-page" id="register">
+<div class="register-container">
+<h1>BIOMETRY MOB</h1><h2>Inscription professionnelle</h2>
+<p>Veuillez remplir les informations suivantes pour demander un accès professionnel.</p>
+<form id="registerForm">
+<h3>1. Informations personnelles</h3>
+<label for="nom">Nom</label><input type="text" id="nom" placeholder="Votre nom" required>
+<label for="prenom">Prénom</label><input type="text" id="prenom" placeholder="Votre prénom" required>
+<label for="dateNaissance">Date de naissance</label><input type="date" id="dateNaissance" required>
+<label for="lieuNaissance">Lieu de naissance</label><input type="text" id="lieuNaissance" placeholder="Votre lieu de naissance" required>
+<label for="adresse">Adresse de résidence</label><input type="text" id="adresse" placeholder="Votre adresse" required>
+<label for="telephone">Numéro de téléphone</label><input type="tel" id="telephone" placeholder="Votre numéro de téléphone" required>
+<h3>2. Informations professionnelles</h3>
+<label for="matricule">Numéro d'identification professionnel</label><input type="text" id="matricule" placeholder="Votre numéro professionnel" required>
+<label for="fonction">Fonction</label>
+<select id="fonction" required><option value="">Choisir votre fonction</option><option>Agent d'accueil</option><option>Agent de saisie</option><option>Chef de bureau</option></select>
+<label for="lieuTravail">Commune / mairie d'emploi</label><input type="text" id="lieuTravail" placeholder="Votre lieu de travail" required>
+<label for="service">Service</label><input type="text" id="service" placeholder="Nom de votre service" required>
+<label for="dateRecrutement">Date de recrutement</label><input type="date" id="dateRecrutement" required>
+<h3>3. Informations du compte</h3>
+<label for="emailPro">Email professionnel</label><input type="email" id="emailPro" placeholder="Votre email professionnel" required>
+<label for="passwordPro">Mot de passe</label><input type="password" id="passwordPro" placeholder="Créer un mot de passe" required minlength="6">
+<label for="confirmPassword">Confirmer le mot de passe</label><input type="password" id="confirmPassword" placeholder="Confirmer votre mot de passe" required minlength="6">
+<h3>4. Justificatif professionnel</h3>
+<label for="justificatif">Carte professionnelle ou attestation de travail</label><input type="file" id="justificatif" accept="image/*,.pdf" required>
+<div class="notice">Votre demande sera envoyée à l'administrateur. Votre accès sera activé après approbation.</div>
+<button type="submit">Envoyer ma demande d'inscription</button>
+</form>
+<button type="button" class="back-button" id="backToLogin">Retour à la connexion</button>
+</div>
+</section>
+
+<section class="admin-login-page" id="adminLogin">
+<div class="admin-login-container">
+<img src="logo.png" alt="Logo BIOMETRY MOB">
+<h1>BIOMETRY MOB</h1><h2>Administration</h2>
+<p>Connectez-vous pour gérer les demandes d'accès professionnels.</p>
+<form id="adminLoginForm">
+<label for="adminEmail">Email administrateur</label><input type="email" id="adminEmail" placeholder="Email administrateur" required>
+<label for="adminPassword">Mot de passe</label><input type="password" id="adminPassword" placeholder="Mot de passe administrateur" required>
+<button type="submit">Accéder à l'administration</button>
+</form>
+<button type="button" class="back-button" id="adminBack">Retour à la connexion</button>
+</div>
+</section>
+
+<!-- ESPACE CITOYEN -->
+<section class="dashboard-page" id="citizenDashboard">
+<div class="dashboard-layout">
+<aside class="sidebar">
+<div class="sidebar-brand"><img src="logo.png" alt="Logo"><div><h2>BIOMETRY MOB</h2><p>Espace citoyen</p></div></div>
+<nav aria-label="Navigation citoyen">
+<button type="button" class="nav-button active" data-citizen-section="citizenNews">📰 Actualités</button>
+<button type="button" class="nav-button" data-citizen-section="citizenProfile">👤 Mon profil</button>
+<button type="button" class="nav-button" data-citizen-section="citizenServices">📋 Informations sur les services</button>
+<button type="button" class="nav-button" data-citizen-section="citizenOrientation">🧭 Orientation administrative</button>
+<button type="button" class="nav-button" data-citizen-section="citizenAppointments">📅 Mes rendez-vous</button>
+</nav>
+<div class="sidebar-spacer"></div><button type="button" class="logout-button" id="citizenLogoutButton">Se déconnecter</button>
+</aside>
+<main class="dashboard-main">
+<header class="dashboard-topbar"><div><h1 id="citizenSectionTitle">Actualités</h1><p>BIOMETRY MOB · Espace citoyen</p></div><div class="user-chip">👤 <span id="citizenConnectedName">Citoyen</span></div></header>
+
+<section class="dashboard-section active" id="citizenNews">
+<div class="welcome-panel"><h2 id="citizenWelcomeTitle">Bienvenue dans votre espace citoyen</h2><p>Retrouvez ici les informations et les actualités destinées aux citoyens concernant les services biométriques.</p></div>
+<div class="news-list">
+<article class="news-card"><h3>📢 Bienvenue sur BIOMETRY MOB</h3><p>BIOMETRY MOB est une plateforme de démonstration destinée à faciliter l'accès aux informations relatives aux services biométriques.</p><span class="news-date">Actualité de la plateforme</span></article>
+<article class="news-card"><h3>🛂 Informations sur le passeport biométrique</h3><p>Les citoyens peuvent consulter les informations générales relatives aux démarches du passeport biométrique dans la rubrique « Informations sur les services ».</p><span class="news-date">Information citoyenne</span></article>
+<article class="news-card"><h3>🪪 Carte nationale d'identité biométrique</h3><p>Retrouvez les informations générales concernant la carte nationale d'identité biométrique dans votre espace.</p><span class="news-date">Information citoyenne</span></article>
+<article class="news-card"><h3>ℹ️ Important</h3><p>Les informations affichées dans cette première version sont générales et ne remplacent pas les informations communiquées par les services administratifs compétents.</p><span class="news-date">Information générale</span></article>
+</div>
+</section>
+
+<section class="dashboard-section" id="citizenProfile">
+<div class="welcome-panel"><h2>Mon profil citoyen</h2><p>Consultez les informations enregistrées dans votre compte.</p></div>
+<div class="profile-header-card"><div class="profile-avatar" id="citizenProfileInitials">👤</div><div><h2 id="citizenProfileFullName">Mon profil</h2><p>Compte citoyen</p><span class="status approved">Compte créé</span></div></div>
+<div class="profile-info-card"><h2>Mes informations personnelles</h2><div class="profile-info-grid">
+<div class="profile-info-item"><span>Nom</span><strong id="citizenProfileNom">-</strong></div>
+<div class="profile-info-item"><span>Prénom</span><strong id="citizenProfilePrenom">-</strong></div>
+<div class="profile-info-item"><span>Date de naissance</span><strong id="citizenProfileDate">-</strong></div>
+<div class="profile-info-item"><span>Téléphone</span><strong id="citizenProfileTelephone">-</strong></div>
+<div class="profile-info-item"><span>Adresse e-mail</span><strong id="citizenProfileEmail">-</strong></div>
+</div></div>
+</section>
+
+<section class="dashboard-section" id="citizenServices">
+<div class="welcome-panel"><h2>Informations sur les services</h2><p>Consultez les informations générales sur les documents biométriques.</p></div>
+<div class="service-grid">
+<div class="service-card"><h3>🛂 Passeport biométrique</h3><p>Informations générales concernant les démarches de demande de passeport biométrique.</p><button type="button" data-citizen-open-service="passport">Consulter</button></div>
+<div class="service-card"><h3>🪪 Carte nationale d'identité</h3><p>Informations générales concernant les démarches de demande de carte nationale d'identité.</p><button type="button" data-citizen-open-service="identity">Consulter</button></div>
+</div>
+<div id="citizenServiceInformation" class="request-card" style="display:none;margin-top:20px"><h3 id="citizenServiceTitle">Informations</h3><p id="citizenServiceText"></p><div class="notice">Les conditions et les documents exacts doivent être confirmés auprès de l'administration compétente.</div><button type="button" class="back-button" id="closeCitizenService">Fermer</button></div>
+</section>
+
+<!-- ORIENTATION ADMINISTRATIVE (CITOYEN) -->
+<section id="citizenOrientation" class="dashboard-section">
+<div class="welcome-panel">
+<h2>Orientation administrative</h2>
+<p>Retrouvez les démarches, comment obtenir chaque document et les pièces nécessaires.</p>
+</div>
+<input type="search" id="orientationSearch" placeholder="Rechercher un document...">
+<div id="orientationCategories" class="orientation-categories"></div>
+<div id="orientationDocuments" class="orientation-grid"></div>
+<div id="orientationDetails" class="orientation-details"></div>
+</section>
+
+<!-- NOUVELLE RUBRIQUE CITOYEN : RENDEZ-VOUS -->
+<section class="dashboard-section" id="citizenAppointments">
+<div class="welcome-panel"><h2>Mes rendez-vous</h2><p>Envoyez une demande de rendez-vous au service biométrique et suivez les propositions de l'employé.</p></div>
+<div class="dashboard-form">
+<h2>Nouvelle demande de rendez-vous</h2>
+<div class="notice">Vous choisissez uniquement le service. La date et l'heure seront proposées par un employé.</div>
+<form id="appointmentRequestForm">
+<label for="appointmentService">Service demandé</label>
+<select id="appointmentService" required>
+<option value="">Choisir le service</option>
+<option value="Passeport biométrique">Passeport biométrique</option>
+<option value="Carte nationale d'identité biométrique">Carte nationale d'identité biométrique</option>
+</select>
+<label for="appointmentMessage">Message complémentaire (facultatif)</label>
+<textarea id="appointmentMessage" placeholder="Précisez éventuellement votre demande..."></textarea>
+<button type="submit">Envoyer ma demande</button>
+</form>
+</div>
+<h2 style="color:#1d4934;margin:25px 0 15px">Historique de mes demandes</h2>
+<div id="citizenAppointmentList" class="request-list"></div>
+</section>
+</main>
+</div>
+</section>
+
+<!-- ESPACE PROFESSIONNEL -->
+<section class="dashboard-page" id="dashboard">
+<div class="dashboard-layout">
+<aside class="sidebar">
+<div class="sidebar-brand"><img src="logo.png" alt="Logo"><div><h2>BIOMETRY MOB</h2><p>Espace professionnel</p></div></div>
+<nav aria-label="Navigation principale">
+<button type="button" class="nav-button active" data-section="overview">🏠 Tableau de bord</button>
+<button type="button" class="nav-button" data-section="professionalNews">📰 Actualités professionnelles</button>
+<button type="button" class="nav-button" data-section="profile">👤 Mon profil</button>
+<button type="button" class="nav-button" data-section="orientation">👥 Orientation des citoyens</button>
+<button type="button" class="nav-button" data-section="professionalOrientation">🧭 Guide d'orientation</button>
+<button type="button" class="nav-button" data-section="documents">📋 Documents requis</button>
+<button type="button" class="nav-button" data-section="professionalDocuments">📄 Catalogue des documents</button>
+<button type="button" class="nav-button" data-section="tickets">🎫 Tickets d'attente</button>
+<button type="button" class="nav-button" data-section="appointments">📅 Gestion des rendez-vous</button>
+</nav>
+<div class="sidebar-spacer"></div><button type="button" class="logout-button" id="logoutButton">Se déconnecter</button>
+</aside>
+<main class="dashboard-main">
+<header class="dashboard-topbar"><div><h1 id="sectionTitle">Tableau de bord</h1><p>Service biométrique · Espace professionnel</p></div><div class="user-chip">👤 <span id="connectedUser">Professionnel</span></div></header>
+
+<section class="dashboard-section active" id="overview">
+<div class="welcome-panel"><h2>Bienvenue dans votre espace de travail</h2><p>Accueillez les citoyens, orientez-les vers le service adapté et préparez leur passage au guichet.</p></div>
+<div class="stat-grid">
+<div class="stat-card"><span>Tickets créés dans cette session</span><strong id="ticketCount">0</strong></div>
+<div class="stat-card"><span>Services disponibles</span><strong>2</strong></div>
+<div class="stat-card"><span>Votre espace</span><strong style="font-size:19px">Accueil</strong></div>
+</div>
+<div class="work-card"><h3>Commencer une opération</h3><p>Choisissez le service demandé, consultez les indications et délivrez un ticket d'attente si nécessaire.</p><button type="button" data-go="orientation">Orienter un citoyen</button></div>
+</section>
+
+<section class="dashboard-section" id="professionalNews">
+<div class="welcome-panel"><h2>Actualités professionnelles</h2><p>Retrouvez les informations internes, les annonces et les consignes destinées au personnel des services biométriques.</p></div>
+<div class="news-list">
+<article class="news-card"><h3>📢 Bienvenue dans l'espace professionnel</h3><p>Cet espace est réservé aux employés autorisés. Il vous permet de consulter les informations professionnelles liées à l'organisation et au fonctionnement des services biométriques.</p><span class="news-date">Information professionnelle</span></article>
+<article class="news-card"><h3>📋 Vérification des dossiers</h3><p>Avant d'orienter un citoyen, veillez à vérifier la nature de sa demande et à consulter les indications disponibles dans la rubrique « Documents requis ».</p><span class="news-date">Consigne de service</span></article>
+<article class="news-card"><h3>👥 Accueil et orientation des citoyens</h3><p>Veillez à orienter chaque citoyen vers le service correspondant à sa demande afin de faciliter l'organisation de l'accueil.</p><span class="news-date">Organisation du travail</span></article>
+<article class="news-card"><h3>🎫 Gestion des tickets d'attente</h3><p>La rubrique « Tickets d'attente » permet de générer un numéro pour organiser le passage des citoyens dans cette version de démonstration.</p><span class="news-date">Information professionnelle</span></article>
+<article class="news-card"><h3>ℹ️ Communication interne</h3><p>Les informations publiées dans cette rubrique sont destinées au personnel professionnel. Les annonces destinées aux citoyens restent disponibles dans leur propre espace.</p><span class="news-date">Information interne</span></article>
+</div>
+</section>
+
+<section class="dashboard-section" id="profile">
+<div class="welcome-panel"><h2>Mon profil professionnel</h2><p>Consultez vos informations personnelles et professionnelles.</p></div>
+<div class="profile-header-card"><div class="profile-avatar" id="profileInitials">👤</div><div><h2 id="profileFullName">Mon profil</h2><p id="profileFunction">Fonction professionnelle</p><span class="status approved">Compte actif</span></div></div>
+<div class="profile-info-card"><h2>Informations personnelles</h2><div class="profile-info-grid">
+<div class="profile-info-item"><span>Nom</span><strong id="profileNom">-</strong></div>
+<div class="profile-info-item"><span>Prénom</span><strong id="profilePrenom">-</strong></div>
+<div class="profile-info-item"><span>Date de naissance</span><strong id="profileDateNaissance">-</strong></div>
+<div class="profile-info-item"><span>Lieu de naissance</span><strong id="profileLieuNaissance">-</strong></div>
+<div class="profile-info-item"><span>Adresse</span><strong id="profileAdresse">-</strong></div>
+<div class="profile-info-item"><span>Téléphone</span><strong id="profileTelephone">-</strong></div>
+</div></div>
+<div class="profile-info-card"><h2>Informations professionnelles</h2><div class="profile-info-grid">
+<div class="profile-info-item"><span>Matricule</span><strong id="profileMatricule">-</strong></div>
+<div class="profile-info-item"><span>Fonction</span><strong id="profileFonction">-</strong></div>
+<div class="profile-info-item"><span>Lieu de travail</span><strong id="profileLieuTravail">-</strong></div>
+<div class="profile-info-item"><span>Service</span><strong id="profileService">-</strong></div>
+<div class="profile-info-item"><span>Date de recrutement</span><strong id="profileDateRecrutement">-</strong></div>
+<div class="profile-info-item"><span>Email professionnel</span><strong id="profileEmail">-</strong></div>
+</div></div>
+<div class="profile-info-card"><h2>Statut du compte</h2><p><strong>État du compte :</strong> <span id="profileAccountStatus" class="status approved">Compte actif</span></p></div>
+</section>
+
+<section class="dashboard-section" id="orientation">
+<div class="service-grid">
+<div class="service-card"><h3>Passeport biométrique</h3><p>Orienter le citoyen vers le service concerné par sa demande de passeport.</p><button type="button" data-service="Passeport biométrique">Choisir ce service</button></div>
+<div class="service-card"><h3>Carte nationale d'identité</h3><p>Orienter le citoyen vers le service concerné par sa demande de carte nationale.</p><button type="button" data-service="Carte nationale d'identité biométrique">Choisir ce service</button></div>
+</div>
+</section>
+
+<!-- ORIENTATION DES CITOYENS (PROFESSIONNEL) -->
+<section id="professionalOrientation" class="dashboard-section">
+<div class="welcome-panel">
+<h2>Orientation des citoyens</h2>
+<p>Consultez les démarches, étapes et pièces justificatives.</p>
+</div>
+<input type="search" id="professionalOrientationSearch" placeholder="Rechercher un document...">
+<div id="professionalOrientationDocuments" class="orientation-grid"></div>
+</section>
+
+<section class="dashboard-section" id="documents">
+<div class="document-list"><h2>Documents requis</h2><div class="notice">Les listes officielles des pièces justificatives devront être ajoutées et validées par l'administration.</div>
+<label for="documentService">Type de demande</label>
+<select id="documentService"><option value="">Sélectionner un service</option><option>Passeport biométrique</option><option>Carte nationale d'identité</option></select>
+<p id="documentMessage">Aucun service sélectionné.</p>
+</div>
+</section>
+
+<section id="professionalDocuments" class="dashboard-section section">
+    <h2>Documents requis</h2>
+    <div id="professionalDocumentsList"></div>
+</section>
+
+<section class="dashboard-section" id="tickets">
+<div class="dashboard-form"><h2>Délivrer un ticket d'attente</h2><div class="notice">Démonstration : les tickets sont numérotés dans cette session du navigateur.</div>
+<form id="ticketForm">
+<label for="citizenName">Nom du citoyen (facultatif)</label><input id="citizenName" type="text" placeholder="Nom et prénom">
+<label for="ticketService">Service demandé</label>
+<select id="ticketService" required><option value="">Choisir le service</option><option>Passeport biométrique</option><option>Carte nationale d'identité biométrique</option></select>
+<button type="submit">Générer le ticket</button>
+</form>
+<div class="ticket-result" id="ticketResult" aria-live="polite"><span>BIOMETRY MOB · Ticket d'attente</span><strong id="ticketNumber">A-001</strong><span id="ticketDetails"></span><p id="ticketDate" style="margin-top:12px"></p><button type="button" id="printTicket" style="margin-top:15px">Imprimer le ticket</button></div>
+</div>
+</section>
+
+<!-- NOUVELLE RUBRIQUE PROFESSIONNELLE : GESTION DES RENDEZ-VOUS -->
+<section class="dashboard-section" id="appointments">
+<div class="welcome-panel"><h2>Gestion des rendez-vous</h2><p>Consultez les demandes des citoyens, proposez une date et une heure et suivez leurs réponses.</p></div>
+<div class="stat-grid">
+<div class="stat-card"><span>Demandes en attente</span><strong id="appointmentPendingCount">0</strong></div>
+<div class="stat-card"><span>Propositions envoyées</span><strong id="appointmentProposedCount">0</strong></div>
+<div class="stat-card"><span>Rendez-vous acceptés</span><strong id="appointmentAcceptedCount">0</strong></div>
+</div>
+<div class="admin-heading"><h2>Demandes des citoyens</h2><button type="button" id="refreshAppointments" style="max-width:180px">Actualiser</button></div>
+<div id="employeeAppointmentList" class="request-list"></div>
+</section>
+
+</main>
+</div>
+</section>
+
+<!-- ESPACE ADMINISTRATEUR -->
+<section class="dashboard-page" id="adminDashboard">
+<div class="dashboard-layout">
+<aside class="sidebar">
+<div class="sidebar-brand"><img src="logo.png" alt="Logo"><div><h2>BIOMETRY MOB</h2><p>Espace administrateur</p></div></div>
+<nav aria-label="Navigation administrateur">
+<button type="button" class="nav-button active" data-admin-section="adminOverview">📊 Vue générale</button>
+<button type="button" class="nav-button" data-admin-section="adminRequests">📨 Demandes d'inscription</button>
+<button type="button" class="nav-button" data-admin-section="adminEmployees">👥 Gestion des employés</button>
+<button type="button" class="nav-button" data-admin-section="adminOrientation">🧭 Gestion de l'orientation</button>
+<button type="button" class="nav-button" data-admin-section="adminDocuments">📄 Gestion des documents</button>
+</nav>
+<div class="sidebar-spacer"></div><button type="button" class="logout-button" id="adminLogoutButton">Se déconnecter</button>
+</aside>
+<main class="dashboard-main">
+<header class="dashboard-topbar"><div><h1 id="adminSectionTitle">Administration</h1><p>Gestion des accès professionnels</p></div><div class="user-chip">🔐 Administrateur</div></header>
+<section class="dashboard-section active" id="adminOverview">
+<div class="welcome-panel"><h2>Bienvenue dans l'espace administrateur</h2><p>Vous pouvez consulter les demandes d'inscription, vérifier les informations et gérer les autorisations d'accès.</p></div>
+<div class="stat-grid">
+<div class="stat-card"><span>Demandes totales</span><strong id="totalRequests">0</strong></div>
+<div class="stat-card"><span>En attente</span><strong id="pendingRequests">0</strong></div>
+<div class="stat-card"><span>Acceptées</span><strong id="approvedRequests">0</strong></div>
+</div>
+<div class="work-card"><h3>Gestion des inscriptions</h3><p>Ouvrez la liste des demandes pour examiner les dossiers des professionnels.</p><button type="button" data-admin-go="adminRequests">Consulter les demandes</button></div>
+</section>
+<section class="dashboard-section" id="adminRequests">
+<div class="admin-heading"><h2>Demandes d'inscription</h2><button type="button" id="refreshRequests" style="max-width:180px">Actualiser</button></div>
+<label for="requestFilter">Filtrer les demandes</label>
+<select id="requestFilter" class="admin-filter"><option value="all">Toutes les demandes</option><option value="pending">En attente</option><option value="approved">Acceptées</option><option value="rejected">Refusées</option></select>
+<div id="requestList" class="request-list" style="margin-top:18px"></div>
+</section>
+<section class="dashboard-section" id="adminEmployees">
+<div class="admin-heading"><div><h2>Gestion des employés</h2><p style="color:#68766e;margin-top:8px">Consultez et gérez les comptes professionnels validés.</p></div><button type="button" id="refreshEmployees" style="max-width:180px">Actualiser</button></div>
+<div class="stat-grid">
+<div class="stat-card"><span>Total des employés</span><strong id="employeeTotal">0</strong></div>
+<div class="stat-card"><span>Comptes actifs</span><strong id="employeeActive">0</strong></div>
+<div class="stat-card"><span>Comptes désactivés</span><strong id="employeeDisabled">0</strong></div>
+</div>
+<div class="request-card" style="margin-bottom:18px"><h3>Rechercher un employé</h3><input type="search" id="employeeSearch" placeholder="Nom, prénom, email ou matricule...">
+<label for="employeeFilter">Filtrer les comptes</label><select id="employeeFilter"><option value="all">Tous les employés</option><option value="active">Comptes actifs</option><option value="disabled">Comptes désactivés</option></select></div>
+<div id="employeeList" class="request-list"></div>
+<div id="employeeDetails" class="request-card" style="display:none;margin-top:20px"><h3>Fiche professionnelle</h3><div id="employeeDetailsContent"></div><button type="button" class="back-button" id="closeEmployeeDetails">Fermer la fiche</button></div>
+<div id="employeeEditPanel" class="request-card" style="display:none;margin-top:20px">
+<h3>✏️ Modifier les informations de l'employé</h3>
+<form id="employeeEditForm">
+<input type="hidden" id="editEmployeeId">
+<label for="editNom">Nom</label><input type="text" id="editNom" required>
+<label for="editPrenom">Prénom</label><input type="text" id="editPrenom" required>
+<label for="editDateNaissance">Date de naissance</label><input type="date" id="editDateNaissance" required>
+<label for="editLieuNaissance">Lieu de naissance</label><input type="text" id="editLieuNaissance" required>
+<label for="editAdresse">Adresse</label><input type="text" id="editAdresse" required>
+<label for="editTelephone">Téléphone</label><input type="tel" id="editTelephone" required>
+<label for="editMatricule">Matricule professionnel</label><input type="text" id="editMatricule" required>
+<label for="editFonction">Fonction</label><select id="editFonction" required><option value="">Choisir une fonction</option><option>Agent d'accueil</option><option>Agent de saisie</option><option>Chef de bureau</option></select>
+<label for="editLieuTravail">Lieu de travail</label><input type="text" id="editLieuTravail" required>
+<label for="editService">Service</label><input type="text" id="editService" required>
+<label for="editDateRecrutement">Date de recrutement</label><input type="date" id="editDateRecrutement" required>
+<label for="editEmail">Email professionnel</label><input type="email" id="editEmail" readonly>
+<div class="notice">Le mot de passe actuel de l'employé ne sera pas modifié.</div>
+<button type="submit">Enregistrer les modifications</button><button type="button" class="back-button" id="cancelEmployeeEdit">Annuler</button>
+</form>
+</div>
+</section>
+
+<!-- GESTION DE L'ORIENTATION ADMINISTRATIVE -->
+<section id="adminOrientation" class="dashboard-section">
+<div class="welcome-panel">
+<h2>Gestion de l'orientation administrative</h2>
+<p>Ajoutez, modifiez ou supprimez les fiches d'orientation et pièces demandées.</p>
+</div>
+
+<form id="orientationForm">
+    <input type="hidden" id="orientationId">
+
+    <label for="orientationTitle">Nom du document</label>
+    <input type="text" id="orientationTitle" required>
+
+    <label for="orientationCategory">Catégorie</label>
+    <select id="orientationCategory">
+        <option>État civil</option>
+        <option>Documents biométriques</option>
+        <option>Résidence et hébergement</option>
+        <option>Permis et transport</option>
+        <option>Documents médicaux</option>
+        <option>Services en ligne</option>
+        <option>Autres documents</option>
+    </select>
+
+    <label for="orientationDescription">Description et utilité</label>
+    <textarea id="orientationDescription" required></textarea>
+
+    <label for="orientationConditions">Conditions d'obtention</label>
+    <textarea id="orientationConditions"></textarea>
+
+    <label for="orientationSteps">Comment obtenir le document ? (une étape par ligne)</label>
+    <textarea id="orientationSteps"></textarea>
+
+    <label for="orientationFirst">Pièces pour une première demande (une par ligne)</label>
+    <textarea id="orientationFirst"></textarea>
+
+    <label for="orientationRenewal">Pièces pour un renouvellement (une par ligne)</label>
+    <textarea id="orientationRenewal"></textarea>
+
+    <label for="orientationLoss">Pièces en cas de perte ou de vol (une par ligne)</label>
+    <textarea id="orientationLoss"></textarea>
+
+    <label for="orientationLocation">Lieu de dépôt</label>
+    <textarea id="orientationLocation"></textarea>
+
+    <label for="orientationSpecial">Cas particuliers</label>
+    <textarea id="orientationSpecial"></textarea>
+
+    <label for="orientationFees">Frais éventuels</label>
+    <input type="text" id="orientationFees">
+
+    <label for="orientationDelay">Délais éventuels</label>
+    <input type="text" id="orientationDelay">
+
+    <label for="orientationValidity">Durée de validité</label>
+    <input type="text" id="orientationValidity">
+
+    <label for="orientationLink">Lien officiel</label>
+    <input type="url" id="orientationLink" placeholder="https://...">
+
+    <button type="submit">Enregistrer</button>
+    <button type="button" class="back-button" id="orientationCancel">Annuler</button>
+</form>
+
+<h3 style="margin:20px 0 12px;color:#1d4934">Documents enregistrés</h3>
+<div id="adminOrientationDocuments" class="orientation-grid"></div>
+</section>
+
+<!-- GESTION DES DOCUMENTS -->
+<section id="adminDocuments" class="dashboard-section section">
+    <h2>Gestion des documents administratifs</h2>
+
+    <form id="documentForm">
+        <input type="hidden" id="documentId">
+
+        <label>Nom du document</label>
+        <input type="text" id="documentTitle" required>
+
+        <label>Description et utilité</label>
+        <textarea id="documentDescription" required></textarea>
+
+        <label>Pièces demandées</label>
+        <textarea id="documentPieces"
+            placeholder="Une pièce par ligne" required></textarea>
+
+        <label>Lieu de dépôt</label>
+        <input type="text" id="documentLocation">
+
+        <label>Cas particuliers et remarques</label>
+        <textarea id="documentRemarks"></textarea>
+
+        <button type="submit">Enregistrer le document</button>
+        <button type="button" onclick="resetDocumentForm()">
+            Annuler
+        </button>
+    </form>
+
+    <div id="adminDocumentsList"></div>
+</section>
+</main>
+</div>
+</section>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+// CONNEXION SUPABASE
+const SUPABASE_URL = "https://uhadyglatjqjarhyiztl.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_ZK7JLhY_Op2HSAkpEJwj7g_MiGr7p1T";
+
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+/* CONNEXION FIREBASE - AUTHENTIFICATION CITOYENNE (ETAPE 1)
+   IMPORTANT : seuls les comptes citoyens utilisent Firebase Authentication ici.
+   Les profils, professionnels et rendez-vous restent encore en stockage local.
+   Ne pas mettre en production avant la migration Firestore et les règles de sécurité.
+*/
+
+/* CONFIGURATION */
+const STORAGE_KEY="biometrymob_professional_requests";
+const CITIZEN_STORAGE_KEY="biometrymob_citizens";
+const APPOINTMENT_STORAGE_KEY="biometrymob_appointments";
+
+let currentUser=null;
+let currentCitizen=null;
+let ticketSequence=0;
+
+const pages=["splash","choice","citizen","citizenLogin","citizenRegister","login","register","adminLogin","dashboard","adminDashboard","citizenDashboard"];
+
+/* OUTILS GENERAUX */
+function hideAllPages(){pages.forEach(id=>document.getElementById(id).style.display="none")}
+function showPage(page){
+hideAllPages();
+const selected=document.getElementById(page);
+if(["dashboard","adminDashboard","citizenDashboard"].includes(page))selected.style.display="block";
+else selected.style.display="flex";
+window.scrollTo(0,0);
+}
+function showLoadingThen(page){showPage("splash");setTimeout(()=>showPage(page),1500)}
+function createId(){return Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function createTextElement(tag,text,className){
+const element=document.createElement(tag);element.textContent=text;
+if(className)element.className=className;
+return element;
+}
+function formatDate(value){
+if(!value)return "Non renseignée";
+const date=new Date(value+"T00:00:00");
+return Number.isNaN(date.getTime())?value:date.toLocaleDateString("fr-FR");
+}
+function safeDateTime(date,time){
+if(!date||!time)return "Non renseigné";
+return formatDate(date)+" à "+time;
+}
+
+/* STOCKAGE */
+function readStorage(key){
+try{const data=JSON.parse(localStorage.getItem(key));return Array.isArray(data)?data:[]}
+catch(error){console.error(error);return []}
+}
+function writeStorage(key,data){localStorage.setItem(key,JSON.stringify(data))}
+let requestsCache=[];
+function getRequests(){return requestsCache.slice()}
+function toEmployee(r,status){
+return {id:r.id,userId:r.auth_user_id,nom:r.nom,prenom:r.prenom,dateNaissance:r.date_naissance,lieuNaissance:r.lieu_naissance,adresse:r.adresse,telephone:r.telephone,matricule:r.matricule,fonction:r.fonction,lieuTravail:r.lieu_travail,service:r.service,dateRecrutement:r.date_recrutement,email:r.email,justificatif:r.justificatif_path,status:r.status,createdAt:r.created_at,active:status!=="disabled"};
+}
+async function loadRequests(){
+const {data:rows,error}=await supabase.from("employee_requests").select("*");
+if(error)throw error;
+const {data:profiles,error:profileError}=await supabase.from("profiles").select("id,status");
+if(profileError)throw profileError;
+const statuses=new Map(profiles.map(p=>[p.id,p.status]));
+requestsCache=rows.map(r=>toEmployee(r,statuses.get(r.auth_user_id)));
+}
+async function refreshAdmin(){
+try{await loadRequests()}
+catch(error){console.error(error);alert("Impossible de charger les demandes : "+error.message);return}
+renderRequests();renderEmployees();updateAdminStats();updateEmployeeStats();
+}
+function getCitizens(){return readStorage(CITIZEN_STORAGE_KEY)}
+function saveCitizens(data){writeStorage(CITIZEN_STORAGE_KEY,data)}
+function getAppointments(){return readStorage(APPOINTMENT_STORAGE_KEY)}
+function saveAppointments(data){writeStorage(APPOINTMENT_STORAGE_KEY,data)}
+
+/* DEMARRAGE */
+setTimeout(()=>showPage("choice"),2000);
+
+/* ANCIEN ESPACE D'INFORMATION */
+function resetCitizenView(){
+document.getElementById("passportDetails").classList.remove("active");
+document.getElementById("identityDetails").classList.remove("active");
+document.getElementById("citizenServicesGrid").style.display="grid";
+document.getElementById("citizenBack").style.display="block";
+}
+document.getElementById("citizenButton").addEventListener("click",()=>showPage("citizenLogin"));
+document.getElementById("citizenBack").addEventListener("click",()=>{resetCitizenView();showPage("choice")});
+document.querySelectorAll("[data-citizen-service]").forEach(button=>{
+button.addEventListener("click",()=>{
+const service=button.dataset.citizenService;
+document.getElementById("passportDetails").classList.remove("active");
+document.getElementById("identityDetails").classList.remove("active");
+document.getElementById(service==="passport"?"passportDetails":"identityDetails").classList.add("active");
+document.getElementById("citizenServicesGrid").style.display="none";
+document.getElementById("citizenBack").style.display="none";
+window.scrollTo(0,0);
+});
+});
+document.querySelectorAll("[data-citizen-back]").forEach(button=>button.addEventListener("click",resetCitizenView));
+
+/* NAVIGATION AUTH CITOYEN */
+document.getElementById("goCitizenRegister").addEventListener("click",()=>showPage("citizenRegister"));
+document.getElementById("goCitizenLogin").addEventListener("click",()=>showPage("citizenLogin"));
+document.getElementById("citizenLoginBack").addEventListener("click",()=>showPage("choice"));
+document.getElementById("citizenRegisterBack").addEventListener("click",()=>showPage("choice"));
+
+/* INSCRIPTION CITOYEN */
+/* INSCRIPTION CITOYEN - SUPABASE */
+document.getElementById("citizenRegisterForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const nom = document.getElementById("citizenNom").value.trim();
+    const prenom = document.getElementById("citizenPrenom").value.trim();
+    const dateNaissance = document.getElementById("citizenDateNaissance").value;
+    const telephone = document.getElementById("citizenTelephone").value.trim();
+    const email = document.getElementById("citizenEmail").value.trim().toLowerCase();
+    const password = document.getElementById("citizenPassword").value;
+    const confirmPassword = document.getElementById("citizenConfirmPassword").value;
+
+    if (password !== confirmPassword) {
+        alert("Les deux mots de passe ne correspondent pas.");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("Le mot de passe doit contenir au moins 6 caractères.");
+        return;
+    }
+
+    try {
+        const { data, error } = await supabase.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    nom: nom,
+                    prenom: prenom,
+                    date_naissance: dateNaissance,
+                    telephone: telephone
+                }
+            }
+        });
+
+        if (error) throw error;
+
+        this.reset();
+
+        document.getElementById("citizenLoginEmail").value = email;
+
+        showPage("citizenLogin");
+
+        if (data.session) {
+            alert("Votre compte citoyen a été créé avec succès. Vous pouvez maintenant vous connecter.");
+        } else {
+            alert("Votre compte a été créé. Consultez votre boîte e-mail pour confirmer votre adresse avant de vous connecter.");
+        }
+
+    } catch (error) {
+        console.error("Supabase - inscription citoyen :", error);
+
+        const message = error.message || "";
+
+        if (message.toLowerCase().includes("already registered")) {
+            alert("Cette adresse e-mail possède déjà un compte.");
+        } else if (message.toLowerCase().includes("invalid email")) {
+            alert("L'adresse e-mail n'est pas valide.");
+        } else {
+            alert("Impossible de créer le compte : " + message);
+        }
+    }
+});
+/* CONNEXION CITOYEN */
+/* CONNEXION CITOYEN - SUPABASE */
+document.getElementById("citizenLoginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("citizenLoginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("citizenLoginPassword").value;
+
+    try {
+        // 1. Vérifier les identifiants
+        const { data: authData, error: authError } =
+            await supabase.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+        if (authError) throw authError;
+
+        // 2. Récupérer le profil dans Supabase
+        const { data: profile, error: profileError } = await supabase
+            .from("profiles")
+            .select("id, nom, prenom, date_naissance, telephone, role, status, created_at")
+            .eq("id", authData.user.id)
+            .single();
+
+        if (profileError) throw profileError;
+
+        // 3. Vérifier le rôle du compte
+        if (profile.role !== "citizen") {
+            await supabase.auth.signOut();
+            alert("Ce compte n'est pas un compte citoyen.");
+            return;
+        }
+
+        // 4. Préparer les informations pour l'espace citoyen
+        currentCitizen = {
+            id: profile.id,
+            nom: profile.nom,
+            prenom: profile.prenom,
+            dateNaissance: profile.date_naissance,
+            telephone: profile.telephone,
+            email: authData.user.email,
+            createdAt: profile.created_at
+        };
+
+        localStorage.setItem("citizen_uid", profile.id);
+
+        // 5. Afficher le profil et ouvrir l'espace citoyen
+        loadCitizenProfile();
+
+        document.getElementById("citizenConnectedName").textContent =
+            currentCitizen.prenom + " " + currentCitizen.nom;
+
+        document.getElementById("citizenWelcomeTitle").textContent =
+            "Bienvenue " + currentCitizen.prenom + " dans votre espace citoyen";
+
+        this.reset();
+
+        showPage("citizenDashboard");
+        showCitizenSection("citizenNews");
+
+    } catch (error) {
+        console.error("Supabase - connexion citoyen :", error);
+
+        const message = error.message || "";
+
+        if (message.toLowerCase().includes("email not confirmed")) {
+            alert("Veuillez confirmer votre adresse e-mail avant de vous connecter.");
+        } else if (message.toLowerCase().includes("invalid login credentials")) {
+            alert("Adresse e-mail ou mot de passe incorrect.");
+        } else {
+            alert("Impossible de se connecter : " + message);
+        }
+    }
+});
+/* PROFIL CITOYEN */
+function loadCitizenProfile(){
+if(!currentCitizen)return;
+const c=currentCitizen;
+const fields={citizenProfileNom:c.nom,citizenProfilePrenom:c.prenom,citizenProfileDate:c.dateNaissance,citizenProfileTelephone:c.telephone,citizenProfileEmail:c.email};
+Object.entries(fields).forEach(([id,value])=>document.getElementById(id).textContent=value||"Non renseigné");
+document.getElementById("citizenProfileFullName").textContent=((c.prenom||"")+" "+(c.nom||"")).trim()||"Mon profil";
+document.getElementById("citizenProfileInitials").textContent=((c.prenom||"").charAt(0)+(c.nom||"").charAt(0)).toUpperCase()||"👤";
+}
+
+/* NAVIGATION CITOYEN */
+function showCitizenSection(sectionId){
+document.querySelectorAll("#citizenDashboard .dashboard-section").forEach(s=>s.classList.toggle("active",s.id===sectionId));
+document.querySelectorAll("#citizenDashboard .nav-button").forEach(b=>b.classList.toggle("active",b.dataset.citizenSection===sectionId));
+const titles={citizenNews:"Actualités",citizenProfile:"Mon profil",citizenServices:"Informations sur les services",citizenOrientation:"Orientation administrative",citizenDocuments:"Documents administratifs",citizenAppointments:"Mes rendez-vous"};
+document.getElementById("citizenSectionTitle").textContent=titles[sectionId]||"Espace citoyen";
+if(sectionId==="citizenProfile")loadCitizenProfile();
+if(sectionId==="citizenOrientation")renderOrientation();
+if(sectionId==="citizenDocuments")renderDocumentList("citizenDocumentsList");
+if(sectionId==="citizenAppointments")renderCitizenAppointments();
+}
+document.querySelectorAll("#citizenDashboard [data-citizen-section]").forEach(button=>button.addEventListener("click",()=>showCitizenSection(button.dataset.citizenSection)));
+
+/* INFORMATIONS SERVICES */
+document.querySelectorAll("[data-citizen-open-service]").forEach(button=>{
+button.addEventListener("click",()=>{
+const service=button.dataset.citizenOpenService;
+document.getElementById("citizenServiceTitle").textContent=service==="passport"?"Passeport biométrique":"Carte nationale d'identité biométrique";
+document.getElementById("citizenServiceText").textContent=service==="passport"
+?"Le passeport biométrique est un document officiel permettant notamment de voyager à l'étranger. Pour connaître les démarches et les pièces nécessaires, adressez-vous au service administratif compétent."
+:"La carte nationale d'identité biométrique est un document officiel permettant de justifier son identité. Pour connaître les démarches applicables, adressez-vous au service administratif compétent.";
+const panel=document.getElementById("citizenServiceInformation");
+panel.style.display="block";panel.scrollIntoView({behavior:"smooth",block:"start"});
+});
+});
+document.getElementById("closeCitizenService").addEventListener("click",()=>document.getElementById("citizenServiceInformation").style.display="none");
+
+/* DECONNEXION CITOYEN */
+/* DECONNEXION CITOYEN - SUPABASE */
+document.getElementById("citizenLogoutButton").addEventListener("click", async () => {
+    try {
+        const { error } = await supabase.auth.signOut();
+
+        if (error) throw error;
+
+        currentCitizen = null;
+        localStorage.removeItem("citizen_uid");
+
+        document.getElementById("citizenLoginForm").reset();
+        document.getElementById("citizenConnectedName").textContent = "Citoyen";
+        document.getElementById("citizenWelcomeTitle").textContent =
+            "Bienvenue dans votre espace citoyen";
+
+        showPage("choice");
+
+    } catch (error) {
+        console.error("Supabase - déconnexion :", error);
+        alert("Erreur lors de la déconnexion : " + error.message);
+    }
+});
+
+/* SYSTEME DE RENDEZ-VOUS : CITOYEN */
+document.getElementById("appointmentRequestForm").addEventListener("submit",function(event){
+event.preventDefault();
+if(!currentCitizen){alert("Veuillez vous connecter à votre compte citoyen.");return}
+const service=document.getElementById("appointmentService").value;
+const message=document.getElementById("appointmentMessage").value.trim();
+if(!service){alert("Veuillez choisir un service.");return}
+const appointments=getAppointments();
+appointments.push({
+id:createId(),
+citizenId:currentCitizen.id,
+citizenName:(currentCitizen.prenom+" "+currentCitizen.nom).trim(),
+citizenEmail:currentCitizen.email,
+citizenPhone:currentCitizen.telephone,
+service,
+message,
+createdAt:new Date().toISOString(),
+status:"pending",
+proposedDate:"",
+proposedTime:"",
+employeeId:"",
+employeeName:"",
+responseAt:"",
+proposalCount:0
+});
+saveAppointments(appointments);
+this.reset();
+renderCitizenAppointments();
+alert("Votre demande de rendez-vous a été envoyée. Vous pourrez consulter la proposition d'un employé dans cette rubrique.");
+});
+
+/* AFFICHAGE DES RENDEZ-VOUS DU CITOYEN */
+function renderCitizenAppointments(){
+const container=document.getElementById("citizenAppointmentList");
+container.replaceChildren();
+if(!currentCitizen)return;
+const list=getAppointments()
+.filter(a=>a.citizenId===currentCitizen.id)
+.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+if(!list.length){
+container.appendChild(createTextElement("div","Vous n'avez pas encore envoyé de demande de rendez-vous.","empty-message"));
+return;
+}
+list.forEach(a=>{
+const card=document.createElement("article");card.className="appointment-card";
+card.appendChild(createTextElement("h3",a.service));
+const statusLabels={
+pending:["En attente de traitement","pending"],
+proposed:["Date proposée - réponse attendue","proposed"],
+refused:["Proposition refusée - nouvelle proposition attendue","rejected"],
+accepted:["Rendez-vous accepté","accepted"],
+completed:["Rendez-vous terminé","approved"],
+cancelled:["Demande annulée","rejected"]
+};
+const label=statusLabels[a.status]||["Statut inconnu","pending"];
+card.appendChild(createTextElement("span",label[0],"status "+label[1]));
+card.appendChild(createTextElement("p","Demande envoyée le : "+new Date(a.createdAt).toLocaleString("fr-FR")));
+if(a.message)card.appendChild(createTextElement("p","Votre message : "+a.message));
+if(a.proposedDate&&a.proposedTime){
+const box=createTextElement("div","Date proposée : "+safeDateTime(a.proposedDate,a.proposedTime),"appointment-meta");
+card.appendChild(box);
+if(a.employeeName)card.appendChild(createTextElement("p","Proposition envoyée par : "+a.employeeName));
+}
+if(a.status==="proposed"){
+const actions=document.createElement("div");actions.className="appointment-actions";
+const accept=createTextElement("button","✓ Accepter le rendez-vous","approve-button");
+accept.type="button";accept.addEventListener("click",()=>respondToAppointment(a.id,"accepted"));
+const refuse=createTextElement("button","✕ Refuser la proposition","reject-button");
+refuse.type="button";refuse.addEventListener("click",()=>respondToAppointment(a.id,"refused"));
+actions.append(accept,refuse);card.appendChild(actions);
+}
+if(a.status==="accepted"){
+card.appendChild(createTextElement("p","Votre rendez-vous est confirmé pour le "+safeDateTime(a.proposedDate,a.proposedTime)+"."));
+}
+container.appendChild(card);
+});
+}
+
+/* REPONSE DU CITOYEN A UNE PROPOSITION */
+function respondToAppointment(id,response){
+const appointments=getAppointments();
+const appointment=appointments.find(a=>a.id===id&&a.citizenId===currentCitizen?.id);
+if(!appointment||appointment.status!=="proposed"){alert("Cette proposition n'est plus disponible.");return}
+const question=response==="accepted"?"Confirmez-vous ce rendez-vous ?":"Voulez-vous refuser cette proposition de rendez-vous ?";
+if(!confirm(question))return;
+appointment.status=response;
+appointment.responseAt=new Date().toISOString();
+appointment.citizenResponse=response==="accepted"?"Le citoyen a accepté la date proposée.":"Le citoyen a refusé la date proposée.";
+saveAppointments(appointments);
+renderCitizenAppointments();
+alert(response==="accepted"?"Votre rendez-vous est confirmé.":"Votre refus a été transmis. L'employé pourra vous proposer une nouvelle date.");
+}
+
+/* ESPACE PROFESSIONNEL */
+document.getElementById("employeeButton").addEventListener("click",()=>showPage("login"));
+document.getElementById("loginBack").addEventListener("click",()=>showPage("choice"));
+document.getElementById("showRegister").addEventListener("click",()=>showPage("register"));
+document.getElementById("backToLogin").addEventListener("click",()=>showPage("login"));
+document.getElementById("showAdminLogin").addEventListener("click",()=>showPage("adminLogin"));
+document.getElementById("adminBack").addEventListener("click",()=>showPage("login"));
+
+/* INSCRIPTION PROFESSIONNELLE */
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const form = this;
+    const button = form.querySelector('button[type="submit"]');
+    const email = document.getElementById("emailPro").value.trim().toLowerCase();
+    const password = document.getElementById("passwordPro").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const file = document.getElementById("justificatif").files[0];
+
+    if (password !== confirmPassword) {
+        alert("Les deux mots de passe ne correspondent pas.");
+        return;
+    }
+
+    if (!file) {
+        alert("Veuillez ajouter votre justificatif professionnel.");
+        return;
+    }
+
+    if (!["application/pdf", "image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        alert("Choisissez un PDF, une image JPG, PNG ou WebP.");
+        return;
+    }
+
+    button.disabled = true;
+
+    try {
+        // Vérifier si le professionnel est déjà connecté.
+        const { data: sessionData, error: sessionError } =
+            await supabase.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        let user = sessionData.session?.user;
+
+        if (user && user.email?.toLowerCase() !== email) {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        throw error;
+    }
+
+    user = null;
+}
+
+        if (!user) {
+            // Si le compte a déjà été confirmé, on peut se connecter.
+            const { data: loginData, error: loginError } =
+                await supabase.auth.signInWithPassword({ email, password });
+
+            if (!loginError && loginData.session) {
+                user = loginData.user;
+            } else {
+                if (loginError && loginError.code !== "invalid_credentials") {
+                    throw loginError;
+                }
+
+                const { data, error } = await supabase.auth.signUp({
+                    email,
+                    password
+                });
+
+                if (error) throw error;
+
+                if (!data.session) {
+                    alert(
+                        "Vérifiez votre boîte e-mail et confirmez votre adresse. " +
+                        "Revenez ensuite sur ce formulaire, remplissez-le et envoyez-le à nouveau."
+                    );
+                    return;
+                }
+
+                user = data.user;
+            }
+        }
+
+        if (!user || !user.email_confirmed_at) {
+            alert("Confirmez votre adresse e-mail avant d'envoyer la demande.");
+            return;
+        }
+
+        // Vérifier si ce compte a déjà une demande.
+        const { data: existing, error: existingError } = await supabase
+            .from("employee_requests")
+            .select("id, status")
+            .eq("auth_user_id", user.id)
+            .limit(1);
+
+        if (existingError) throw existingError;
+
+        if (existing.length) {
+            alert("Une demande existe déjà pour ce compte.");
+            return;
+        }
+
+        // Envoyer le justificatif dans le dossier privé de l'utilisateur.
+        const extension = {
+            "application/pdf": "pdf",
+            "image/jpeg": "jpg",
+            "image/png": "png",
+            "image/webp": "webp"
+        }[file.type];
+
+        const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
+
+        const { error: uploadError } = await supabase.storage
+            .from("employee-documents")
+            .upload(path, file, { upsert: false });
+
+        if (uploadError) throw uploadError;
+
+        // Enregistrer la demande : le statut "pending" vient de la base.
+        const { error: insertError } = await supabase
+            .from("employee_requests")
+            .insert({
+                auth_user_id: user.id,
+                nom: document.getElementById("nom").value.trim(),
+                prenom: document.getElementById("prenom").value.trim(),
+                date_naissance: document.getElementById("dateNaissance").value,
+                lieu_naissance: document.getElementById("lieuNaissance").value.trim(),
+                adresse: document.getElementById("adresse").value.trim(),
+                telephone: document.getElementById("telephone").value.trim(),
+                matricule: document.getElementById("matricule").value.trim(),
+                fonction: document.getElementById("fonction").value,
+                lieu_travail: document.getElementById("lieuTravail").value.trim(),
+                service: document.getElementById("service").value.trim(),
+                date_recrutement: document.getElementById("dateRecrutement").value,
+                email: email,
+                justificatif_path: path
+            });
+
+        if (insertError) throw insertError;
+
+        await supabase.auth.signOut();
+        form.reset();
+
+        alert("Votre demande a été envoyée et attend la validation de l'administrateur.");
+        showLoadingThen("login");
+
+    } catch (error) {
+        console.error("Erreur inscription professionnelle :", error);
+        alert("Impossible de terminer l'inscription : " + error.message);
+    } finally {
+        button.disabled = false;
+    }
+});
+
+/* PROFIL PROFESSIONNEL */
+function loadEmployeeProfile(){
+if(!currentUser)return;
+const u=currentUser;
+const fields={profileNom:u.nom,profilePrenom:u.prenom,profileDateNaissance:u.dateNaissance,profileLieuNaissance:u.lieuNaissance,profileAdresse:u.adresse,profileTelephone:u.telephone,profileMatricule:u.matricule,profileFonction:u.fonction,profileLieuTravail:u.lieuTravail,profileService:u.service,profileDateRecrutement:u.dateRecrutement,profileEmail:u.email};
+Object.entries(fields).forEach(([id,value])=>document.getElementById(id).textContent=value||"Non renseigné");
+document.getElementById("profileFullName").textContent=((u.prenom||"")+" "+(u.nom||"")).trim()||"Employé";
+document.getElementById("profileFunction").textContent=u.fonction||"Fonction non renseignée";
+document.getElementById("profileInitials").textContent=((u.prenom||"").charAt(0)+(u.nom||"").charAt(0)).toUpperCase()||"👤";
+const status=document.getElementById("profileAccountStatus");
+status.textContent=u.active===false?"Compte désactivé":"Compte actif";
+status.className="status "+(u.active===false?"rejected":"approved");
+}
+
+/* CONNEXION PROFESSIONNELLE */
+document.getElementById("loginForm").addEventListener("submit",async function(event){
+event.preventDefault();
+const form=this;
+const email=document.getElementById("email").value.trim().toLowerCase();
+const password=document.getElementById("password").value;
+try{
+const {data,error}=await supabase.auth.signInWithPassword({email,password});
+if(error){alert(error.code==="email_not_confirmed"?"Confirmez d'abord votre adresse e-mail.":"Email ou mot de passe incorrect.");return}
+const {data:profile,error:profileError}=await supabase.from("profiles").select("role,status").eq("id",data.user.id).single();
+if(profileError)throw profileError;
+const {data:request,error:requestError}=await supabase.from("employee_requests").select("*").eq("auth_user_id",data.user.id).maybeSingle();
+if(requestError)throw requestError;
+let refusal="";
+if(!request)refusal="Aucune demande professionnelle pour ce compte. Veuillez d'abord vous inscrire.";
+else if(request.status==="pending")refusal="Votre demande est toujours en attente de validation.";
+else if(request.status==="rejected")refusal="Votre demande a été refusée. Veuillez contacter l'administration.";
+else if(profile.status!=="active")refusal="Votre compte a été désactivé par l'administration.";
+else if(profile.role!=="employee")refusal="Ce compte n'est pas un compte employé.";
+if(refusal){await supabase.auth.signOut();alert(refusal);return}
+currentUser={...toEmployee(request,profile.status),id:data.user.id};
+document.getElementById("connectedUser").textContent=currentUser.prenom+" "+currentUser.nom;
+loadEmployeeProfile();
+form.reset();
+ticketSequence=0;
+document.getElementById("ticketCount").textContent="0";
+document.getElementById("ticketResult").style.display="none";
+showPage("dashboard");
+showDashboardSection("overview");
+}catch(error){
+console.error("Connexion professionnelle :",error);
+await supabase.auth.signOut();
+alert("Impossible de se connecter : "+error.message);
+}
+});
+
+/* CONNEXION ADMINISTRATEUR */
+document.getElementById("adminLoginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("adminEmail").value.trim().toLowerCase();
+    const password = document.getElementById("adminPassword").value;
+
+    try {
+        // 1. Connexion avec Supabase Auth
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
+            alert("Email ou mot de passe incorrect.");
+            return;
+        }
+
+        // 2. Vérification du profil administrateur
+        const { data: profile, error: profileError } = await supabase
+            .from("profiles")
+            .select("role, status")
+            .eq("id", data.user.id)
+            .single();
+
+        if (profileError || !profile ||
+            profile.role !== "admin" ||
+            profile.status !== "active") {
+
+            await supabase.auth.signOut();
+
+            alert("Accès refusé : ce compte n'est pas administrateur ou n'est pas actif.");
+            return;
+        }
+
+        // 3. Ouverture du tableau de bord
+        this.reset();
+
+        showPage("adminDashboard");
+        showAdminSection("adminOverview");
+        await refreshAdmin();
+
+        alert("Connexion administrateur réussie.");
+
+    } catch (error) {
+        console.error("Erreur administrateur :", error);
+        alert("Une erreur est survenue pendant la connexion.");
+    }
+});
+
+/* NAVIGATION PROFESSIONNELLE */
+function showDashboardSection(sectionId){
+document.querySelectorAll("#dashboard .dashboard-section").forEach(s=>s.classList.toggle("active",s.id===sectionId));
+document.querySelectorAll("#dashboard .nav-button").forEach(b=>b.classList.toggle("active",b.dataset.section===sectionId));
+const titles={overview:"Tableau de bord",professionalNews:"Actualités professionnelles",profile:"Mon profil",orientation:"Orientation des citoyens",professionalOrientation:"Orientation des citoyens",documents:"Documents requis",professionalDocuments:"Catalogue des documents",tickets:"Tickets d'attente",appointments:"Gestion des rendez-vous"};
+document.getElementById("sectionTitle").textContent=titles[sectionId]||"Espace professionnel";
+if(sectionId==="profile")loadEmployeeProfile();
+if(sectionId==="professionalOrientation")renderOrientation();
+if(sectionId==="professionalDocuments")renderDocumentList("professionalDocumentsList");
+if(sectionId==="appointments")renderEmployeeAppointments();
+}
+document.querySelectorAll("#dashboard .nav-button").forEach(button=>button.addEventListener("click",()=>showDashboardSection(button.dataset.section)));
+document.querySelectorAll("#dashboard [data-go]").forEach(button=>button.addEventListener("click",()=>showDashboardSection(button.dataset.go)));
+document.querySelectorAll("[data-service]").forEach(button=>button.addEventListener("click",()=>{
+document.getElementById("ticketService").value=button.dataset.service;
+showDashboardSection("tickets");
+}));
+
+/* DOCUMENTS */
+document.getElementById("documentService").addEventListener("change",function(){
+document.getElementById("documentMessage").textContent=this.value
+?"La liste officielle des pièces pour « "+this.value+" » devra être ajoutée après validation administrative."
+:"Aucun service sélectionné.";
+});
+
+/* TICKETS */
+document.getElementById("ticketForm").addEventListener("submit",function(event){
+event.preventDefault();
+const service=document.getElementById("ticketService").value;if(!service)return;
+ticketSequence++;
+document.getElementById("ticketNumber").textContent="A-"+String(ticketSequence).padStart(3,"0");
+const name=document.getElementById("citizenName").value.trim();
+document.getElementById("ticketDetails").textContent=(name?name+" · ":"")+service;
+document.getElementById("ticketDate").textContent=new Date().toLocaleString("fr-FR");
+document.getElementById("ticketResult").style.display="block";
+document.getElementById("ticketCount").textContent=ticketSequence;
+});
+document.getElementById("printTicket").addEventListener("click",()=>window.print());
+
+/* SYSTEME DE RENDEZ-VOUS : PROFESSIONNEL */
+function renderEmployeeAppointments(){
+const container=document.getElementById("employeeAppointmentList");
+container.replaceChildren();
+if(!currentUser)return;
+const appointments=getAppointments().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+const pending=appointments.filter(a=>a.status==="pending").length;
+const proposed=appointments.filter(a=>a.status==="proposed"||a.status==="refused").length;
+const accepted=appointments.filter(a=>a.status==="accepted").length;
+document.getElementById("appointmentPendingCount").textContent=pending;
+document.getElementById("appointmentProposedCount").textContent=proposed;
+document.getElementById("appointmentAcceptedCount").textContent=accepted;
+if(!appointments.length){
+container.appendChild(createTextElement("div","Aucune demande de rendez-vous pour le moment.","empty-message"));return;
+}
+appointments.forEach(a=>{
+const card=document.createElement("article");card.className="appointment-card";
+card.appendChild(createTextElement("h3",a.service));
+card.appendChild(createTextElement("p","Citoyen : "+(a.citizenName||"Nom non renseigné")));
+card.appendChild(createTextElement("p","Email : "+(a.citizenEmail||"Non renseigné")));
+card.appendChild(createTextElement("p","Téléphone : "+(a.citizenPhone||"Non renseigné")));
+card.appendChild(createTextElement("p","Demande envoyée le : "+new Date(a.createdAt).toLocaleString("fr-FR")));
+if(a.message)card.appendChild(createTextElement("p","Message : "+a.message));
+const labels={pending:["En attente de traitement","pending"],proposed:["Proposition envoyée","proposed"],refused:["Refusée par le citoyen","rejected"],accepted:["Rendez-vous accepté","accepted"],completed:["Terminé","approved"],cancelled:["Annulé","rejected"]};
+const info=labels[a.status]||["Inconnu","pending"];
+card.appendChild(createTextElement("span",info[0],"status "+info[1]));
+if(a.proposedDate&&a.proposedTime)card.appendChild(createTextElement("div","Créneau proposé : "+safeDateTime(a.proposedDate,a.proposedTime),"appointment-meta"));
+if(a.status==="accepted"){
+card.appendChild(createTextElement("p","Le citoyen a accepté ce rendez-vous."));
+const done=createTextElement("button","Marquer comme terminé","small-button");done.type="button";done.addEventListener("click",()=>completeAppointment(a.id));card.appendChild(done);
+}
+if(a.status==="proposed")card.appendChild(createTextElement("p","En attente de la réponse du citoyen."));
+if(a.status==="refused")card.appendChild(createTextElement("p","Le citoyen a refusé la proposition. Vous pouvez choisir un autre créneau pour cette même demande."));
+if(["pending","refused"].includes(a.status)){
+const form=document.createElement("form");
+form.innerHTML="";
+const dateLabel=createTextElement("label","Choisir une nouvelle date");
+const dateInput=document.createElement("input");dateInput.type="date";dateInput.required=true;dateInput.min=new Date().toISOString().split("T")[0];dateInput.value=a.proposedDate||"";
+const timeLabel=createTextElement("label","Choisir une heure");
+const timeInput=document.createElement("input");timeInput.type="time";timeInput.required=true;timeInput.value=a.proposedTime||"";
+const submit=createTextElement("button",a.status==="refused"?"Envoyer une nouvelle proposition":"Proposer ce rendez-vous");submit.type="submit";
+form.append(dateLabel,dateInput,timeLabel,timeInput,submit);
+form.addEventListener("submit",event=>{
+event.preventDefault();
+if(dateInput.value<new Date().toISOString().split("T")[0]){alert("La date doit être aujourd'hui ou dans le futur.");return}
+proposeAppointment(a.id,dateInput.value,timeInput.value);
+});
+card.appendChild(form);
+}
+container.appendChild(card);
+});
+}
+
+/* L'EMPLOYE PROPOSE UNE DATE */
+function proposeAppointment(id,date,time){
+if(!currentUser)return;
+if(!date||!time){alert("Veuillez choisir une date et une heure.");return}
+const appointments=getAppointments();
+const a=appointments.find(item=>item.id===id);
+if(!a||!["pending","refused"].includes(a.status)){alert("Cette demande ne peut plus recevoir de proposition.");return}
+a.status="proposed";
+a.proposedDate=date;
+a.proposedTime=time;
+a.employeeId=currentUser.id;
+a.employeeName=(currentUser.prenom+" "+currentUser.nom).trim();
+a.proposalCount=(a.proposalCount||0)+1;
+a.proposedAt=new Date().toISOString();
+a.responseAt="";
+a.citizenResponse="";
+saveAppointments(appointments);
+renderEmployeeAppointments();
+alert("La proposition de rendez-vous a été envoyée au citoyen.");
+}
+
+/* TERMINER UN RENDEZ-VOUS */
+function completeAppointment(id){
+if(!confirm("Confirmer que ce rendez-vous est terminé ?"))return;
+const appointments=getAppointments();
+const a=appointments.find(item=>item.id===id);
+if(!a||a.status!=="accepted")return;
+a.status="completed";a.completedAt=new Date().toISOString();
+saveAppointments(appointments);
+renderEmployeeAppointments();
+}
+
+/* ACTUALISER LES RENDEZ-VOUS */
+document.getElementById("refreshAppointments").addEventListener("click",renderEmployeeAppointments);
+
+/* NAVIGATION ADMIN */
+function showAdminSection(sectionId){
+document.querySelectorAll("#adminDashboard .dashboard-section").forEach(s=>s.classList.toggle("active",s.id===sectionId));
+document.querySelectorAll("#adminDashboard .nav-button").forEach(b=>b.classList.toggle("active",b.dataset.adminSection===sectionId));
+const titles={adminOverview:"Administration",adminRequests:"Demandes d'inscription",adminEmployees:"Gestion des employés",adminOrientation:"Gestion de l'orientation administrative",adminDocuments:"Gestion des documents administratifs"};
+document.getElementById("adminSectionTitle").textContent=titles[sectionId]||"Administration";
+if(sectionId==="adminRequests"||sectionId==="adminEmployees")refreshAdmin();
+if(sectionId==="adminOrientation")renderOrientation();
+if(sectionId==="adminDocuments")renderDocumentList("adminDocumentsList",true);
+}
+document.querySelectorAll("#adminDashboard [data-admin-section]").forEach(button=>button.addEventListener("click",()=>showAdminSection(button.dataset.adminSection)));
+document.querySelectorAll("[data-admin-go]").forEach(button=>button.addEventListener("click",()=>showAdminSection(button.dataset.adminGo)));
+
+/* STATISTIQUES ADMIN */
+function updateAdminStats(){
+const r=getRequests();
+document.getElementById("totalRequests").textContent=r.length;
+document.getElementById("pendingRequests").textContent=r.filter(x=>x.status==="pending").length;
+document.getElementById("approvedRequests").textContent=r.filter(x=>x.status==="approved").length;
+}
+
+/* AFFICHAGE DES DEMANDES */
+function renderRequests(){
+const container=document.getElementById("requestList");
+const filter=document.getElementById("requestFilter").value;
+container.replaceChildren();
+let requests=getRequests();
+if(filter!=="all")requests=requests.filter(r=>r.status===filter);
+requests.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
+if(!requests.length){
+container.appendChild(createTextElement("div","Aucune demande ne correspond à ce filtre.","empty-message"));
+updateAdminStats();return;
+}
+requests.forEach(r=>{
+const card=document.createElement("article");card.className="request-card";
+card.appendChild(createTextElement("h3",(r.prenom||"")+" "+(r.nom||"")));
+const labels={pending:["En attente","pending"],approved:["Acceptée","approved"],rejected:["Refusée","rejected"]};
+const status=labels[r.status]||["Inconnu","pending"];
+card.appendChild(createTextElement("span",status[0],"status "+status[1]));
+["Email : "+(r.email||""),"Fonction : "+(r.fonction||""),"Matricule : "+(r.matricule||""),"Lieu de travail : "+(r.lieuTravail||""),"Service : "+(r.service||""),"Date de demande : "+(r.createdAt?new Date(r.createdAt).toLocaleString("fr-FR"):"Non renseignée")].forEach(line=>card.appendChild(createTextElement("p",line)));
+const details=document.createElement("details");details.appendChild(createTextElement("summary","Consulter le dossier complet"));
+["Date de naissance : "+(r.dateNaissance||""),"Lieu de naissance : "+(r.lieuNaissance||""),"Adresse : "+(r.adresse||""),"Téléphone : "+(r.telephone||""),"Date de recrutement : "+(r.dateRecrutement||""),"Justificatif déclaré : "+(r.justificatif||"")].forEach(line=>details.appendChild(createTextElement("p",line)));
+const view=createTextElement("button","📎 Voir le justificatif","details-button");view.type="button";view.addEventListener("click",()=>openJustificatif(r.justificatif));
+details.appendChild(view);
+card.appendChild(details);
+if(r.status==="pending"){
+const actions=document.createElement("div");actions.className="request-actions";
+const approve=createTextElement("button","✓ Accepter","approve-button");approve.type="button";approve.addEventListener("click",()=>changeRequestStatus(r.id,"approved"));
+const reject=createTextElement("button","✕ Refuser","reject-button");reject.type="button";reject.addEventListener("click",()=>changeRequestStatus(r.id,"rejected"));
+actions.append(approve,reject);card.appendChild(actions);
+}else{
+const reset=createTextElement("button","Remettre en attente","back-button");reset.type="button";reset.style.marginTop="15px";reset.addEventListener("click",()=>changeRequestStatus(r.id,"pending"));card.appendChild(reset);
+}
+container.appendChild(card);
+});
+updateAdminStats();
+}
+async function openJustificatif(path){
+const tab=window.open("","_blank");
+const {data,error}=await supabase.storage.from("employee-documents").createSignedUrl(path,60);
+if(error){tab?.close();alert("Fichier indisponible : "+error.message);return}
+if(tab)tab.location=data.signedUrl;else location.href=data.signedUrl;
+}
+async function changeRequestStatus(id,status){
+const messages={approved:"Voulez-vous accepter cette demande ?",rejected:"Voulez-vous vraiment refuser cette demande ?",pending:"Voulez-vous remettre cette demande en attente ?"};
+if(!confirm(messages[status]))return;
+const {error}=await supabase.from("employee_requests").update({status}).eq("id",id).select("id").single();
+if(error){alert("Modification impossible : "+error.message);return}
+await refreshAdmin();
+alert(status==="approved"?"Demande acceptée. Le professionnel peut maintenant se connecter.":status==="rejected"?"Demande refusée.":"La demande est de nouveau en attente.");
+}
+document.getElementById("requestFilter").addEventListener("change",renderRequests);
+document.getElementById("refreshRequests").addEventListener("click",refreshAdmin);
+
+/* GESTION DES EMPLOYES */
+function getApprovedEmployees(){return getRequests().filter(e=>e.status==="approved")}
+function updateEmployeeStats(){
+const employees=getApprovedEmployees();
+document.getElementById("employeeTotal").textContent=employees.length;
+document.getElementById("employeeActive").textContent=employees.filter(e=>e.active!==false).length;
+document.getElementById("employeeDisabled").textContent=employees.filter(e=>e.active===false).length;
+}
+function renderEmployees(){
+const container=document.getElementById("employeeList");
+const search=document.getElementById("employeeSearch").value.trim().toLowerCase();
+const filter=document.getElementById("employeeFilter").value;
+container.replaceChildren();
+let employees=getApprovedEmployees().filter(e=>[e.nom,e.prenom,e.email,e.matricule,e.fonction,e.lieuTravail].join(" ").toLowerCase().includes(search));
+if(filter==="active")employees=employees.filter(e=>e.active!==false);
+if(filter==="disabled")employees=employees.filter(e=>e.active===false);
+employees.sort((a,b)=>(a.nom||"").localeCompare(b.nom||""));
+if(!employees.length){container.appendChild(createTextElement("div","Aucun employé trouvé.","empty-message"));updateEmployeeStats();return}
+employees.forEach(e=>{
+const card=document.createElement("article");card.className="employee-card";
+card.appendChild(createTextElement("h3",(e.prenom||"")+" "+(e.nom||"")));
+const active=e.active!==false;
+card.appendChild(createTextElement("span",active?"Compte actif":"Compte désactivé","status "+(active?"approved":"rejected")));
+["Email : "+(e.email||""),"Matricule : "+(e.matricule||""),"Fonction : "+(e.fonction||""),"Lieu de travail : "+(e.lieuTravail||""),"Service : "+(e.service||"")].forEach(line=>card.appendChild(createTextElement("p",line)));
+const actions=document.createElement("div");actions.className="employee-actions";
+const detail=createTextElement("button","Voir la fiche","details-button");detail.type="button";detail.addEventListener("click",()=>showEmployeeDetails(e.id));
+const edit=createTextElement("button","✏️ Modifier","edit-button");edit.type="button";edit.addEventListener("click",()=>openEmployeeEdit(e.id));
+const toggle=createTextElement("button",active?"Désactiver le compte":"Réactiver le compte",active?"disable-button":"activate-button");toggle.type="button";toggle.addEventListener("click",()=>toggleEmployeeStatus(e.id));
+actions.append(detail,edit,toggle);card.appendChild(actions);container.appendChild(card);
+});
+updateEmployeeStats();
+}
+function showEmployeeDetails(id){
+const e=getApprovedEmployees().find(x=>x.id===id);if(!e){alert("Employé introuvable.");return}
+const content=document.getElementById("employeeDetailsContent");content.replaceChildren();
+[["Nom complet",(e.prenom||"")+" "+(e.nom||"")],["Date de naissance",e.dateNaissance],["Lieu de naissance",e.lieuNaissance],["Adresse",e.adresse],["Téléphone",e.telephone],["Matricule",e.matricule],["Fonction",e.fonction],["Lieu de travail",e.lieuTravail],["Service",e.service],["Date de recrutement",e.dateRecrutement],["Email",e.email],["Justificatif déclaré",e.justificatif],["Statut du compte",e.active===false?"Désactivé":"Actif"]].forEach(([label,value])=>{
+const p=document.createElement("p");p.style.margin="10px 0";
+const strong=document.createElement("strong");strong.textContent=label+" : ";
+const span=document.createElement("span");span.textContent=value||"Non renseigné";
+p.append(strong,span);content.appendChild(p);
+});
+document.getElementById("employeeEditPanel").style.display="none";
+const panel=document.getElementById("employeeDetails");panel.style.display="block";panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function openEmployeeEdit(id){
+const e=getApprovedEmployees().find(x=>x.id===id);if(!e){alert("Employé introuvable.");return}
+const fields={editEmployeeId:e.id,editNom:e.nom,editPrenom:e.prenom,editDateNaissance:e.dateNaissance,editLieuNaissance:e.lieuNaissance,editAdresse:e.adresse,editTelephone:e.telephone,editMatricule:e.matricule,editFonction:e.fonction,editLieuTravail:e.lieuTravail,editService:e.service,editDateRecrutement:e.dateRecrutement,editEmail:e.email};
+Object.entries(fields).forEach(([id,value])=>document.getElementById(id).value=value||"");
+document.getElementById("employeeDetails").style.display="none";
+const panel=document.getElementById("employeeEditPanel");panel.style.display="block";panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("employeeEditForm").addEventListener("submit",async function(event){
+event.preventDefault();
+const value=field=>document.getElementById(field).value.trim();
+const employee=getApprovedEmployees().find(x=>x.id===value("editEmployeeId"));
+if(!employee){alert("Employé introuvable.");return}
+const identity={nom:value("editNom"),prenom:value("editPrenom"),date_naissance:value("editDateNaissance"),telephone:value("editTelephone")};
+const {error}=await supabase.from("employee_requests").update({...identity,lieu_naissance:value("editLieuNaissance"),adresse:value("editAdresse"),matricule:value("editMatricule"),fonction:value("editFonction"),lieu_travail:value("editLieuTravail"),service:value("editService"),date_recrutement:value("editDateRecrutement")}).eq("id",employee.id).select("id").single();
+if(error){alert(error.code==="23505"?"Ce matricule est déjà utilisé.":"Modification impossible : "+error.message);return}
+const {error:profileError}=await supabase.from("profiles").update(identity).eq("id",employee.userId).select("id").single();
+if(profileError){alert("Profil non mis à jour : "+profileError.message);return}
+document.getElementById("employeeEditPanel").style.display="none";this.reset();
+await refreshAdmin();
+alert("Les informations de l'employé ont été modifiées avec succès.");
+});
+document.getElementById("cancelEmployeeEdit").addEventListener("click",()=>{document.getElementById("employeeEditPanel").style.display="none";document.getElementById("employeeEditForm").reset()});
+async function toggleEmployeeStatus(id){
+const e=getApprovedEmployees().find(x=>x.id===id);
+if(!e){alert("Employé introuvable.");return}
+const active=e.active!==false;
+if(!confirm(active?"Voulez-vous vraiment désactiver ce compte ?":"Voulez-vous réactiver ce compte ?"))return;
+const {error}=await supabase.from("profiles").update({status:active?"disabled":"active"}).eq("id",e.userId).select("id").single();
+if(error){alert("Modification impossible : "+error.message);return}
+document.getElementById("employeeDetails").style.display="none";document.getElementById("employeeEditPanel").style.display="none";
+await refreshAdmin();
+alert(active?"Le compte de cet employé a été désactivé.":"Le compte de cet employé est maintenant actif.");
+}
+document.getElementById("employeeSearch").addEventListener("input",renderEmployees);
+document.getElementById("employeeFilter").addEventListener("change",renderEmployees);
+document.getElementById("refreshEmployees").addEventListener("click",refreshAdmin);
+document.getElementById("closeEmployeeDetails").addEventListener("click",()=>document.getElementById("employeeDetails").style.display="none");
+
+/* DECONNEXIONS */
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+await supabase.auth.signOut();
+currentUser=null;document.getElementById("loginForm").reset();document.getElementById("connectedUser").textContent="Professionnel";
+document.getElementById("profileFullName").textContent="Mon profil";document.getElementById("profileFunction").textContent="Fonction professionnelle";document.getElementById("profileInitials").textContent="👤";
+showPage("choice");
+});
+document.getElementById("adminLogoutButton").addEventListener("click", async () => {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        alert("Erreur lors de la déconnexion : " + error.message);
+        return;
+    }
+
+    document.getElementById("adminLoginForm").reset();
+    document.getElementById("employeeEditPanel").style.display = "none";
+    document.getElementById("employeeDetails").style.display = "none";
+
+    showPage("choice");
+
+    alert("Déconnexion réussie.");
+});
+
+/* SYNCHRONISATION ENTRE ONGLETS */
+window.addEventListener("storage",event=>{
+if(event.key===CITIZEN_STORAGE_KEY&&currentCitizen){
+const updated=getCitizens().find(x=>x.id===currentCitizen.id);
+if(updated){currentCitizen=updated;loadCitizenProfile()}
+else{currentCitizen=null;showPage("choice");alert("Votre compte citoyen n'est plus disponible.")}
+}
+if(event.key===APPOINTMENT_STORAGE_KEY){
+if(currentCitizen&&document.getElementById("citizenAppointments").classList.contains("active"))renderCitizenAppointments();
+if(currentUser&&document.getElementById("appointments").classList.contains("active"))renderEmployeeAppointments();
+}
+});
+
+const DOCUMENTS_KEY = "biometrymob_documents";
+
+const defaultDocuments = [
+    "Passeport biométrique",
+    "Carte nationale d'identité biométrique (CNIBE)",
+    "Permis de conduire",
+    "Certificat de résidence",
+    "Certificat d'hébergement",
+    "Extrait de naissance 12-S",
+    "Certificat de nationalité",
+    "Groupe sanguin / certificat médical",
+    "Services administratifs en ligne"
+];
+
+function getDocuments() {
+    let documents = JSON.parse(
+        localStorage.getItem(DOCUMENTS_KEY) || "null"
+    );
+
+    if (!documents) {
+        documents = defaultDocuments.map((title, index) => ({
+            id: Date.now().toString() + index,
+            title,
+            description: "Informations à compléter par l'administration.",
+            pieces: [],
+            location: "À préciser par l'administration",
+            remarks: "Vérifier les conditions auprès du service compétent."
+        }));
+
+        localStorage.setItem(
+            DOCUMENTS_KEY,
+            JSON.stringify(documents)
+        );
+    }
+
+    return documents;
+}
+
+function saveDocuments(documents) {
+    localStorage.setItem(
+        DOCUMENTS_KEY,
+        JSON.stringify(documents)
+    );
+
+    renderAllDocuments();
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function renderDocumentList(containerId, admin = false) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const documents = getDocuments();
+
+    if (documents.length === 0) {
+        container.textContent = "Aucun document disponible.";
+        return;
+    }
+
+    container.innerHTML = documents.map(doc => `
+        <article class="document-card">
+            <h3>${escapeHTML(doc.title)}</h3>
+            <p><strong>Description :</strong>
+                ${escapeHTML(doc.description)}</p>
+
+            <p><strong>Pièces demandées :</strong></p>
+            <ul>
+                ${(doc.pieces || []).map(piece =>
+                    `<li>${escapeHTML(piece)}</li>`
+                ).join("") || "<li>À compléter par l'administration</li>"}
+            </ul>
+
+            <p><strong>Lieu de dépôt :</strong>
+                ${escapeHTML(doc.location)}</p>
+
+            <p><strong>Cas particuliers :</strong>
+                ${escapeHTML(doc.remarks)}</p>
+
+            ${admin ? `
+                <button onclick="editDocument('${escapeHTML(doc.id)}')">
+                    Modifier
+                </button>
+                <button onclick="deleteDocument('${escapeHTML(doc.id)}')">
+                    Supprimer
+                </button>
+            ` : ""}
+        </article>
+    `).join("");
+}
+
+function renderAllDocuments() {
+    renderDocumentList("citizenDocumentsList");
+    renderDocumentList("professionalDocumentsList");
+    renderDocumentList("adminDocumentsList", true);
+}
+
+document.getElementById("documentForm")
+    ?.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const id = document.getElementById("documentId").value;
+
+        const documentData = {
+            id: id || Date.now().toString(),
+            title: document.getElementById("documentTitle").value.trim(),
+            description: document.getElementById("documentDescription").value.trim(),
+            pieces: document.getElementById("documentPieces").value
+                .split("\n")
+                .map(piece => piece.trim())
+                .filter(Boolean),
+            location: document.getElementById("documentLocation").value.trim(),
+            remarks: document.getElementById("documentRemarks").value.trim()
+        };
+
+        if (!documentData.title) return;
+
+        let documents = getDocuments();
+
+        if (id) {
+            documents = documents.map(doc =>
+                doc.id === id ? documentData : doc
+            );
+        } else {
+            documents.push(documentData);
+        }
+
+        saveDocuments(documents);
+        resetDocumentForm();
+    });
+
+function editDocument(id) {
+    const doc = getDocuments().find(item => item.id === id);
+    if (!doc) return;
+
+    document.getElementById("documentId").value = doc.id;
+    document.getElementById("documentTitle").value = doc.title;
+    document.getElementById("documentDescription").value = doc.description;
+    document.getElementById("documentPieces").value =
+        (doc.pieces || []).join("\n");
+    document.getElementById("documentLocation").value = doc.location;
+    document.getElementById("documentRemarks").value = doc.remarks;
+}
+
+function deleteDocument(id) {
+    if (!confirm("Voulez-vous vraiment supprimer ce document ?")) return;
+
+    const documents = getDocuments().filter(doc => doc.id !== id);
+    saveDocuments(documents);
+    resetDocumentForm();
+}
+
+function resetDocumentForm() {
+    document.getElementById("documentForm")?.reset();
+    document.getElementById("documentId").value = "";
+}
+
+window.editDocument = editDocument;
+window.deleteDocument = deleteDocument;
+window.resetDocumentForm = resetDocumentForm;
+
+window.addEventListener("storage", event => {
+    if (event.key === DOCUMENTS_KEY) {
+        renderAllDocuments();
+    }
+});
+
+renderAllDocuments();
+
+/* =====================================
+   ORIENTATION ADMINISTRATIVE
+===================================== */
+
+const ORIENTATION_KEY = "biometrymob_orientation";
+const ORIENTATION_USER_KEY = "biometrymob_orientation_personal";
+
+const orientationDefaults = [
+    {
+        id: "extrait-naissance",
+        title: "Extrait de naissance et 12-S",
+        category: "État civil",
+        description: "Document officiel attestant la naissance et les informations d'état civil d'une personne.",
+        conditions: "Les modalités dépendent du type d'acte demandé et de la situation du demandeur.",
+        steps: ["Identifier le type d'extrait nécessaire.", "Préparer les informations d'état civil.", "Effectuer la demande auprès du service compétent."],
+        first: ["Informations complètes sur l'état civil.", "Pièce d'identité si demandée par le guichet."],
+        renewal: [],
+        loss: [],
+        location: "Service d'état civil de la commune compétente.",
+        special: "Les modalités du 12-S sont spécifiques. Vérifier les conditions auprès du service d'état civil.",
+        fees: "À vérifier auprès du service compétent.",
+        delay: "Selon le service compétent.",
+        validity: "Selon l'utilisation du document.",
+        link: ""
+    },
+    {
+        id: "certificat-residence",
+        title: "Certificat de résidence",
+        category: "Résidence et hébergement",
+        description: "Document administratif attestant le lieu de résidence d'une personne.",
+        conditions: "Le demandeur doit justifier son domicile selon les justificatifs acceptés par la commune.",
+        steps: ["Préparer une pièce d'identité.", "Préparer un justificatif de domicile adapté à sa situation.", "Déposer la demande auprès de la commune."],
+        first: ["Pièce d'identité.", "Justificatif de domicile accepté par la commune."],
+        renewal: ["Pièce d'identité.", "Justificatif de domicile actualisé."],
+        loss: [],
+        location: "APC du lieu de résidence.",
+        special: "Les justificatifs varient selon que le demandeur est propriétaire, locataire ou hébergé.",
+        fees: "À vérifier auprès de la commune.",
+        delay: "À confirmer auprès de la commune.",
+        validity: "Selon la démarche administrative.",
+        link: ""
+    },
+    {
+        id: "certificat-hebergement",
+        title: "Certificat d'hébergement",
+        category: "Résidence et hébergement",
+        description: "Document permettant de justifier qu'une personne est hébergée chez une autre personne.",
+        conditions: "Les conditions dépendent de la procédure communale.",
+        steps: ["Préparer les informations de l'hébergeant et de l'hébergé.", "Réunir les justificatifs du logement.", "Se renseigner auprès de la commune."],
+        first: ["Pièce d'identité de l'hébergeant.", "Pièce d'identité de l'hébergé.", "Justificatif du logement."],
+        renewal: [],
+        loss: [],
+        location: "APC compétente.",
+        special: "Des pièces supplémentaires peuvent être demandées selon la situation.",
+        fees: "À vérifier.",
+        delay: "À vérifier.",
+        validity: "Selon la démarche.",
+        link: ""
+    },
+    {
+        id: "passeport",
+        title: "Passeport biométrique",
+        category: "Documents biométriques",
+        description: "Document officiel permettant au citoyen de voyager à l'étranger.",
+        conditions: "Les conditions dépendent de l'âge et du type de demande.",
+        steps: ["Préparer le dossier.", "Effectuer la demande auprès du service compétent.", "Effectuer les formalités biométriques.", "Suivre la fabrication et le retrait."],
+        first: ["Formulaire de demande.", "Acte de naissance 12-S selon le cas.", "Certificat de résidence.", "Justificatif de nationalité si demandé.", "Justificatif de groupe sanguin.", "Photographie numérique selon les modalités officielles.", "Justificatif de paiement."],
+        renewal: ["Ancien passeport.", "Formulaire de renouvellement.", "Justificatifs actualisés selon la situation.", "Justificatif de paiement."],
+        loss: ["Déclaration de perte ou de vol.", "Pièce d'identité.", "Dossier de renouvellement demandé par le service compétent."],
+        location: "Service habilité du lieu de résidence ou service consulaire pour les personnes résidant à l'étranger.",
+        special: "Les dossiers des mineurs et les situations de perte, vol ou détérioration nécessitent des formalités particulières.",
+        fees: "Selon l'âge et la procédure.",
+        delay: "Selon le service compétent.",
+        validity: "Selon l'âge du titulaire et la réglementation.",
+        link: ""
+    },
+    {
+        id: "cnibe",
+        title: "Carte nationale d'identité biométrique",
+        category: "Documents biométriques",
+        description: "Document officiel permettant de justifier l'identité du citoyen algérien.",
+        conditions: "Les conditions varient selon la première demande, le renouvellement ou le remplacement.",
+        steps: ["Préparer les informations d'état civil.", "Réunir les justificatifs nécessaires.", "Effectuer la demande auprès du service habilité.", "Suivre la délivrance."],
+        first: ["Informations d'état civil.", "Justificatif de résidence selon la procédure.", "Justificatifs complémentaires selon le dossier."],
+        renewal: ["Ancienne carte si disponible.", "Justificatifs actualisés demandés."],
+        loss: ["Déclaration de perte ou de vol.", "Pièces d'identité ou justificatifs demandés."],
+        location: "Service habilité compétent.",
+        special: "Les conditions pour les mineurs et les demandes de remplacement sont spécifiques.",
+        fees: "À vérifier.",
+        delay: "À vérifier.",
+        validity: "Selon l'âge et la réglementation.",
+        link: ""
+    },
+    {
+        id: "permis-conduire",
+        title: "Permis de conduire",
+        category: "Permis et transport",
+        description: "Document autorisant la conduite de véhicules selon la catégorie obtenue.",
+        conditions: "L'obtention nécessite de respecter les conditions d'âge, d'aptitude et de formation applicables à la catégorie.",
+        steps: ["S'inscrire dans une auto-école agréée.", "Suivre la formation théorique et pratique.", "Passer les examens.", "Effectuer les formalités de délivrance."],
+        first: ["Pièce d'identité.", "Dossier d'inscription de l'auto-école.", "Certificat médical selon les exigences.", "Photographies et autres pièces demandées."],
+        renewal: ["Ancien permis.", "Pièce d'identité.", "Certificat médical si exigé.", "Dossier de renouvellement."],
+        loss: ["Déclaration de perte ou de vol.", "Pièce d'identité.", "Demande de duplicata."],
+        location: "Auto-école agréée pour la formation et service administratif habilité pour la délivrance ou le remplacement.",
+        special: "Les pièces varient selon la catégorie, l'âge et le motif de la demande.",
+        fees: "Selon la catégorie et les formalités.",
+        delay: "Selon la procédure.",
+        validity: "Selon la catégorie et la réglementation.",
+        link: ""
+    },
+    {
+        id: "nationalite",
+        title: "Certificat de nationalité",
+        category: "État civil",
+        description: "Document attestant la nationalité algérienne d'une personne.",
+        conditions: "Le dossier dépend du fondement de la nationalité et de la situation familiale.",
+        steps: ["Identifier le tribunal compétent.", "Préparer les actes d'état civil nécessaires.", "Déposer le dossier au service concerné."],
+        first: ["Acte de naissance du demandeur.", "Actes de naissance des ascendants selon le cas.", "Pièces justificatives de filiation et de nationalité demandées."],
+        renewal: [],
+        loss: [],
+        location: "Greffe ou service de la nationalité du tribunal compétent.",
+        special: "La filiation et la situation des ascendants déterminent les pièces à fournir.",
+        fees: "À vérifier auprès du tribunal.",
+        delay: "Selon l'instruction du dossier.",
+        validity: "À confirmer selon l'usage.",
+        link: ""
+    },
+    {
+        id: "groupe-sanguin",
+        title: "Groupe sanguin et certificat médical",
+        category: "Documents médicaux",
+        description: "Documents médicaux permettant de connaître le groupe sanguin ou de justifier une aptitude médicale.",
+        conditions: "Les examens et certificats dépendent de l'utilisation prévue.",
+        steps: ["S'adresser à un laboratoire ou à un médecin habilité.", "Présenter les informations demandées.", "Récupérer le résultat ou le certificat."],
+        first: ["Pièce d'identité si demandée.", "Demande ou dossier de l'organisme destinataire, selon le cas."],
+        renewal: [],
+        loss: [],
+        location: "Laboratoire d'analyses médicales ou établissement de santé compétent.",
+        special: "Un certificat médical d'aptitude n'est pas équivalent à une simple attestation de groupe sanguin.",
+        fees: "Selon l'établissement.",
+        delay: "Selon l'examen.",
+        validity: "Selon le document et son usage.",
+        link: ""
+    },
+    {
+        id: "services-en-ligne",
+        title: "Services administratifs en ligne",
+        category: "Services en ligne",
+        description: "Ensemble des services numériques proposés par les administrations pour effectuer certaines démarches à distance.",
+        conditions: "Chaque portail possède ses propres conditions d'accès.",
+        steps: ["Accéder au portail officiel.", "Choisir la démarche.", "Renseigner les informations demandées.", "Télécharger les justificatifs si nécessaire.", "Suivre la demande."],
+        first: ["Informations d'identité.", "Adresse électronique ou numéro de téléphone si demandé.", "Documents numérisés selon la démarche."],
+        renewal: [],
+        loss: [],
+        location: "Portail officiel correspondant à la démarche.",
+        special: "Utiliser uniquement les portails officiels de l'administration.",
+        fees: "Selon le service.",
+        delay: "Selon le service.",
+        validity: "Sans objet ou selon le document demandé.",
+        link: ""
+    }
+];
+
+function getOrientationDocuments() {
+    try {
+        const saved = localStorage.getItem(ORIENTATION_KEY);
+        if (saved !== null) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) return parsed;
+        }
+    } catch (error) {
+        console.error("Erreur de lecture des documents", error);
+    }
+
+    localStorage.setItem(ORIENTATION_KEY, JSON.stringify(orientationDefaults));
+    return orientationDefaults;
+}
+
+function saveOrientationDocuments(docs) {
+    localStorage.setItem(ORIENTATION_KEY, JSON.stringify(docs));
+    renderOrientation();
+}
+
+function orientationEscape(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function safeHttpUrl(url) {
+    const trimmed = String(url ?? "").trim();
+    if (!trimmed) return "";
+    try {
+        const parsed = new URL(trimmed);
+        return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
+    } catch {
+        return "";
+    }
+}
+
+function getOrientationUserKey() {
+    const uid = localStorage.getItem("citizen_uid");
+    return uid || "citizen_local";
+}
+
+function getPersonalOrientation() {
+    try {
+        const all = JSON.parse(localStorage.getItem(ORIENTATION_USER_KEY) || "{}");
+        return all[getOrientationUserKey()] || {};
+    } catch {
+        return {};
+    }
+}
+
+function savePersonalOrientation(data) {
+    try {
+        const all = JSON.parse(localStorage.getItem(ORIENTATION_USER_KEY) || "{}");
+        all[getOrientationUserKey()] = data;
+        localStorage.setItem(ORIENTATION_USER_KEY, JSON.stringify(all));
+    } catch (error) {
+        console.error("Erreur de sauvegarde des données citoyennes", error);
+    }
+}
+
+let selectedOrientationId = null;
+let selectedOrientationCategory = "Tous";
+
+function renderOrientation() {
+    const docs = getOrientationDocuments();
+    const search = document.getElementById("orientationSearch")?.value.toLowerCase().trim() || "";
+    const professionalSearch = document.getElementById("professionalOrientationSearch")?.value.toLowerCase().trim() || "";
+
+    const categories = ["Tous", ...new Set(docs.map(d => d.category).filter(Boolean))];
+
+    const categoryContainer = document.getElementById("orientationCategories");
+    if (categoryContainer) {
+        categoryContainer.innerHTML = categories.map(category => {
+            const isActive = category === selectedOrientationCategory;
+            return `
+                <button
+                    type="button"
+                    data-orientation-category="${orientationEscape(category)}"
+                    style="${isActive ? "background:#168653;color:#ffffff;" : ""}"
+                >
+                    ${orientationEscape(category)}
+                </button>
+            `;
+        }).join("");
+    }
+
+    const filtered = docs.filter(doc =>
+        (selectedOrientationCategory === "Tous" || doc.category === selectedOrientationCategory) &&
+        (
+            doc.title.toLowerCase().includes(search) ||
+            doc.category.toLowerCase().includes(search) ||
+            (doc.description || "").toLowerCase().includes(search)
+        )
+    );
+
+    const citizenContainer = document.getElementById("orientationDocuments");
+    if (citizenContainer) {
+        citizenContainer.innerHTML = filtered.length
+            ? filtered.map(doc => `
+                <article class="orientation-card">
+                    <h3>${orientationEscape(doc.title)}</h3>
+                    <p>${orientationEscape(doc.category)}</p>
+                    <button type="button" data-open-orientation="${orientationEscape(doc.id)}">
+                        Consulter la fiche
+                    </button>
+                </article>
+            `).join("")
+            : `<p>Aucun document trouvé pour cette recherche.</p>`;
+    }
+
+    const professionalContainer = document.getElementById("professionalOrientationDocuments");
+    if (professionalContainer) {
+        const profFiltered = docs.filter(doc =>
+            doc.title.toLowerCase().includes(professionalSearch) ||
+            doc.category.toLowerCase().includes(professionalSearch)
+        );
+        professionalContainer.innerHTML = profFiltered.length
+            ? profFiltered.map(doc => `
+                <article class="orientation-card">
+                    <h3>${orientationEscape(doc.title)}</h3>
+                    <p>${orientationEscape(doc.description)}</p>
+                    <button type="button" data-professional-open="${orientationEscape(doc.id)}">
+                        Consulter
+                    </button>
+                </article>
+            `).join("")
+            : `<p>Aucun document trouvé.</p>`;
+    }
+
+    renderAdminOrientation();
+    if (selectedOrientationId) renderOrientationDetails(selectedOrientationId);
+}
+
+function renderOrientationDetails(id, professional = false) {
+    const doc = getOrientationDocuments().find(item => item.id === id);
+    const container = document.getElementById(
+        professional ? "professionalOrientationDocuments" : "orientationDetails"
+    );
+    if (!doc || !container) return;
+
+    const personal = getPersonalOrientation();
+    const saved = personal[id] || { checked: [], extra: [], notes: "" };
+    const safeUrl = safeHttpUrl(doc.link);
+
+    const sections = [
+        ["Première demande", doc.first],
+        ["Renouvellement", doc.renewal],
+        ["Perte ou vol", doc.loss]
+    ];
+
+    const pieces = sections.map(([title, list]) => {
+        if (!list?.length) return "";
+        return `
+            <h4>${orientationEscape(title)}</h4>
+            <div class="orientation-checklist">
+                ${list.map((piece, index) => {
+                    const key = `${title}_${index}`;
+                    return `
+                        <label>
+                            <input type="checkbox"
+                                data-piece="${orientationEscape(key)}"
+                                ${saved.checked.includes(key) ? "checked" : ""}
+                                ${professional ? "disabled" : ""}>
+                            ${orientationEscape(piece)}
+                        </label>
+                    `;
+                }).join("")}
+            </div>
+        `;
+    }).join("");
+
+    container.innerHTML = `
+        <article class="orientation-details">
+            <h3>${orientationEscape(doc.title)}</h3>
+            <p>${orientationEscape(doc.description)}</p>
+
+            <h4>Conditions d'obtention</h4>
+            <p>${orientationEscape(doc.conditions)}</p>
+
+            <h4>Comment obtenir le document ?</h4>
+            <ol>${(doc.steps || []).map(step => `<li>${orientationEscape(step)}</li>`).join("")}</ol>
+
+            <h4>Pièces justificatives</h4>
+            ${pieces || "<p>Aucune pièce standard listée.</p>"}
+
+            <h4>Lieu de dépôt</h4>
+            <p>${orientationEscape(doc.location)}</p>
+
+            <h4>Cas particuliers</h4>
+            <p>${orientationEscape(doc.special)}</p>
+
+            <h4>Frais éventuels</h4>
+            <p>${orientationEscape(doc.fees)}</p>
+
+            <h4>Délais</h4>
+            <p>${orientationEscape(doc.delay)}</p>
+
+            <h4>Durée de validité</h4>
+            <p>${orientationEscape(doc.validity)}</p>
+
+            ${safeUrl ? `<p><a href="${orientationEscape(safeUrl)}" target="_blank" rel="noopener noreferrer">Consulter le service en ligne</a></p>` : ""}
+
+            ${!professional ? `
+                <h4>Mes pièces personnelles supplémentaires</h4>
+                <ul>${(saved.extra || []).map(piece => `<li>${orientationEscape(piece)}</li>`).join("")}</ul>
+                <input type="text" id="orientationExtraPiece" placeholder="Ajouter une pièce personnelle">
+                <button type="button" id="addOrientationPiece">Ajouter une pièce</button>
+
+                <h4>Mes notes personnelles</h4>
+                <textarea id="orientationPersonalNotes" placeholder="Mes remarques...">${orientationEscape(saved.notes || "")}</textarea>
+                <button type="button" id="saveOrientationNotes">Enregistrer mes notes</button>
+            ` : ""}
+        </article>
+    `;
+
+    if (!professional) {
+        container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        container.querySelectorAll("[data-piece]").forEach(input => {
+            input.addEventListener("change", () => {
+                const data = getPersonalOrientation();
+                const current = data[id] || { checked: [], extra: [], notes: "" };
+                const key = input.dataset.piece;
+
+                current.checked = input.checked
+                    ? [...new Set([...current.checked, key])]
+                    : current.checked.filter(item => item !== key);
+
+                data[id] = current;
+                savePersonalOrientation(data);
+            });
+        });
+
+        document.getElementById("addOrientationPiece")?.addEventListener("click", () => {
+            const input = document.getElementById("orientationExtraPiece");
+            const value = input?.value.trim();
+            if (!value) return;
+
+            const data = getPersonalOrientation();
+            const current = data[id] || { checked: [], extra: [], notes: "" };
+            current.extra = [...(current.extra || []), value];
+            data[id] = current;
+            savePersonalOrientation(data);
+            renderOrientationDetails(id);
+        });
+
+        document.getElementById("saveOrientationNotes")?.addEventListener("click", () => {
+            const data = getPersonalOrientation();
+            const current = data[id] || { checked: [], extra: [], notes: "" };
+            current.notes = document.getElementById("orientationPersonalNotes")?.value || "";
+            data[id] = current;
+            savePersonalOrientation(data);
+            alert("Vos notes ont été enregistrées.");
+        });
+    }
+}
+
+function renderAdminOrientation() {
+    const container = document.getElementById("adminOrientationDocuments");
+    if (!container) return;
+
+    container.innerHTML = getOrientationDocuments().map(doc => `
+        <article class="orientation-card">
+            <h3>${orientationEscape(doc.title)}</h3>
+            <p>${orientationEscape(doc.category)}</p>
+            <button type="button" data-edit-orientation="${orientationEscape(doc.id)}">Modifier</button>
+            <button type="button" data-delete-orientation="${orientationEscape(doc.id)}">Supprimer</button>
+        </article>
+    `).join("");
+}
+
+function resetOrientationForm() {
+    document.getElementById("orientationForm")?.reset();
+    const idInput = document.getElementById("orientationId");
+    if (idInput) idInput.value = "";
+}
+
+function editOrientation(id) {
+    const doc = getOrientationDocuments().find(item => item.id === id);
+    if (!doc) return;
+
+    document.getElementById("orientationId").value = doc.id;
+    document.getElementById("orientationTitle").value = doc.title;
+    document.getElementById("orientationCategory").value = doc.category;
+    document.getElementById("orientationDescription").value = doc.description;
+    document.getElementById("orientationConditions").value = doc.conditions;
+    document.getElementById("orientationSteps").value = (doc.steps || []).join("\n");
+    document.getElementById("orientationFirst").value = (doc.first || []).join("\n");
+    document.getElementById("orientationRenewal").value = (doc.renewal || []).join("\n");
+    document.getElementById("orientationLoss").value = (doc.loss || []).join("\n");
+    document.getElementById("orientationLocation").value = doc.location;
+    document.getElementById("orientationSpecial").value = doc.special;
+    document.getElementById("orientationFees").value = doc.fees;
+    document.getElementById("orientationDelay").value = doc.delay;
+    document.getElementById("orientationValidity").value = doc.validity;
+    document.getElementById("orientationLink").value = doc.link || "";
+}
+
+function lines(value) {
+    return value.split("\n").map(item => item.trim()).filter(Boolean);
+}
+
+document.getElementById("orientationForm")?.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const id = document.getElementById("orientationId").value || "doc_" + Date.now();
+
+    const doc = {
+        id,
+        title: document.getElementById("orientationTitle").value.trim(),
+        category: document.getElementById("orientationCategory").value,
+        description: document.getElementById("orientationDescription").value.trim(),
+        conditions: document.getElementById("orientationConditions").value.trim(),
+        steps: lines(document.getElementById("orientationSteps").value),
+        first: lines(document.getElementById("orientationFirst").value),
+        renewal: lines(document.getElementById("orientationRenewal").value),
+        loss: lines(document.getElementById("orientationLoss").value),
+        location: document.getElementById("orientationLocation").value.trim(),
+        special: document.getElementById("orientationSpecial").value.trim(),
+        fees: document.getElementById("orientationFees").value.trim(),
+        delay: document.getElementById("orientationDelay").value.trim(),
+        validity: document.getElementById("orientationValidity").value.trim(),
+        link: document.getElementById("orientationLink").value.trim()
+    };
+
+    if (!doc.title) return;
+
+    const docs = getOrientationDocuments();
+    const index = docs.findIndex(item => item.id === id);
+
+    if (index >= 0) docs[index] = doc;
+    else docs.push(doc);
+
+    saveOrientationDocuments(docs);
+    resetOrientationForm();
+    alert("Document enregistré.");
+});
+
+document.getElementById("orientationCancel")?.addEventListener("click", resetOrientationForm);
+
+document.addEventListener("click", event => {
+    const categoryButton = event.target.closest("[data-orientation-category]");
+    if (categoryButton) {
+        selectedOrientationCategory = categoryButton.dataset.orientationCategory;
+        renderOrientation();
+        return;
+    }
+
+    const openButton = event.target.closest("[data-open-orientation]");
+    if (openButton) {
+        selectedOrientationId = openButton.dataset.openOrientation;
+        renderOrientationDetails(selectedOrientationId);
+        return;
+    }
+
+    const professionalButton = event.target.closest("[data-professional-open]");
+    if (professionalButton) {
+        renderOrientationDetails(professionalButton.dataset.professionalOpen, true);
+        return;
+    }
+
+    const editButton = event.target.closest("[data-edit-orientation]");
+    if (editButton) {
+        editOrientation(editButton.dataset.editOrientation);
+        return;
+    }
+
+    const deleteButton = event.target.closest("[data-delete-orientation]");
+    if (deleteButton) {
+        const id = deleteButton.dataset.deleteOrientation;
+        if (!confirm("Supprimer cette fiche ?")) return;
+
+        saveOrientationDocuments(
+            getOrientationDocuments().filter(doc => doc.id !== id)
+        );
+    }
+});
+
+document.getElementById("orientationSearch")?.addEventListener("input", renderOrientation);
+document.getElementById("professionalOrientationSearch")?.addEventListener("input", renderOrientation);
+
+window.addEventListener("storage", event => {
+    if (event.key === ORIENTATION_KEY) renderOrientation();
+});
+
+renderOrientation();
+</script>
+
+</body>
+</html>
